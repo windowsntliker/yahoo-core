@@ -49,3 +49,4 @@ O DuckDuckGo pode bloquear servidores de vez em quando. Se isso acontecer, o sit
 3. Faça Redeploy.
 "# yahoo-core" 
 "# yahoo-core" 
+"# yahoo-core" 
