@@ -51,3 +51,4 @@ O DuckDuckGo pode bloquear servidores de vez em quando. Se isso acontecer, o sit
 "# yahoo-core" 
 "# yahoo-core" 
 "# yahoo-core" 
+"# yahoo-core" 
