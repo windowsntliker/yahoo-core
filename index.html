@@ -1,0 +1,92 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Yahoo!Core</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div id="page">
+
+    <header id="top">
+      <div class="head-row">
+        <a href="/" id="logo" aria-label="Yahoo!Core, página inicial"><img src="logo.png" alt="Yahoo!Core" width="300" height="38"></a>
+        <div class="search-area">
+          <ul class="tabs">
+            <li class="on">Web</li>
+            <li class="soon" title="em breve">Imagens</li>
+            <li class="soon" title="em breve">Vídeo</li>
+            <li class="soon" title="em breve">Local</li>
+            <li class="soon" title="em breve">Compras</li>
+            <li class="soon" title="em breve">Mais</li>
+          </ul>
+          <form id="searchForm" action="/" method="get" role="search">
+            <input type="search" name="q" id="q" autocomplete="off" autofocus aria-label="Pesquisar na web">
+            <button type="submit">Web Search</button>
+          </form>
+        </div>
+      </div>
+      <div class="sub-bar">
+        <span>Meu Yahoo!Core</span>
+        <span class="right">versão 0.1 beta</span>
+      </div>
+    </header>
+
+    <!-- HOME -->
+    <main id="home" class="cols">
+      <aside class="col-left box">
+        <div class="box-title">Meus Favoritos</div>
+        <ul class="fav">
+          <li><a href="https://pt.wikipedia.org" target="_blank" rel="noopener"><i style="background:#555">W</i>Wikipédia</a></li>
+          <li><a href="https://github.com" target="_blank" rel="noopener"><i style="background:#24292e">G</i>GitHub</a></li>
+          <li><a href="https://web.archive.org" target="_blank" rel="noopener"><i style="background:#8a5a00">A</i>Internet Archive</a></li>
+          <li><a href="https://news.ycombinator.com" target="_blank" rel="noopener"><i style="background:#e8620c">H</i>Hacker News</a></li>
+        </ul>
+      </aside>
+
+      <section class="col-mid box">
+        <div class="box-title">HOJE <span id="today" class="muted"></span></div>
+        <div class="today-body">
+          <h2>O Yahoo!Core está nascendo</h2>
+          <p>Digite algo na caixa lá em cima. A busca é de verdade: os resultados vêm da internet.</p>
+          <p class="muted">Ainda falta quase tudo: imagens, vídeo, notícias, e-mail. Uma coisa de cada vez.</p>
+        </div>
+      </section>
+
+      <aside class="col-right box">
+        <div class="box-title">WEB PULSE <span class="muted">suas buscas</span></div>
+        <ol id="pulse" class="pulse"></ol>
+      </aside>
+    </main>
+
+    <!-- RESULTADOS -->
+    <main id="results" class="box" hidden>
+      <div id="resultsHead" class="results-head"></div>
+      <div id="resultsBody"></div>
+      <div id="pager" class="pager"></div>
+    </main>
+
+  </div>
+
+  <footer id="foot">
+    <div class="foot-cols">
+      <div>
+        <h4>SOBRE</h4>
+        <ul><li>Yahoo!Core é um projeto de fã</li><li>Não tem ligação com o Yahoo!</li></ul>
+      </div>
+      <div>
+        <h4>COMO FUNCIONA</h4>
+        <ul><li>Site estático + 1 função de busca</li><li>Sem cadastro, sem rastreio</li></ul>
+      </div>
+      <div>
+        <h4>EM BREVE</h4>
+        <ul><li>Busca de imagens</li><li>Notícias</li></ul>
+      </div>
+    </div>
+    <p class="copy">© 2026 Yahoo!Core, projeto independente.</p>
+  </footer>
+
+  <script src="app.js"></script>
+</body>
+</html>
