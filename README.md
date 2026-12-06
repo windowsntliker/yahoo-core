@@ -47,3 +47,4 @@ O DuckDuckGo pode bloquear servidores de vez em quando. Se isso acontecer, o sit
 1. Crie uma chave da API em https://brave.com/search/api/.
 2. Na Vercel: Settings, Environment Variables, nome `BRAVE_API_KEY`, valor = sua chave.
 3. Faça Redeploy.
+"# yahoo-core" 
