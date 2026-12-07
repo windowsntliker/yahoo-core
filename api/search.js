@@ -133,12 +133,58 @@ async function marginalia(q) {
   }));
 }
 
+// ---------- Sites famosos (aparecem no topo quando o nome está na busca) ----------
+// Para adicionar um site: copie uma linha e mude. "keys" são os nomes que ativam o site.
+const FEATURED = [
+  { keys: ['youtube', 'yt'], title: 'YouTube', url: 'https://www.youtube.com/', snippet: 'Site oficial. Vídeos, músicas e canais.' },
+  { keys: ['roblox'], title: 'Roblox', url: 'https://www.roblox.com/', snippet: 'Site oficial. Jogos e mundos criados pela comunidade.' },
+  { keys: ['netflix'], title: 'Netflix', url: 'https://www.netflix.com/', snippet: 'Site oficial. Séries, filmes e documentários.' },
+  { keys: ['spotify'], title: 'Spotify', url: 'https://open.spotify.com/', snippet: 'Site oficial. Músicas, playlists e podcasts.' },
+  { keys: ['github'], title: 'GitHub', url: 'https://github.com/', snippet: 'Site oficial. Hospedagem de código e projetos.' },
+  { keys: ['claude', 'anthropic'], title: 'Claude', url: 'https://claude.ai/', snippet: 'Site oficial. Assistente de IA da Anthropic.' },
+  { keys: ['chatgpt', 'chat gpt', 'openai'], title: 'ChatGPT', url: 'https://chatgpt.com/', snippet: 'Site oficial. Assistente de IA da OpenAI.' },
+  { keys: ['gemini'], title: 'Gemini', url: 'https://gemini.google.com/', snippet: 'Site oficial. Assistente de IA do Google.' },
+  { keys: ['copilot'], title: 'Microsoft Copilot', url: 'https://copilot.microsoft.com/', snippet: 'Site oficial. Assistente de IA da Microsoft.' },
+  { keys: ['grok'], title: 'Grok', url: 'https://grok.com/', snippet: 'Site oficial. Assistente de IA da xAI.' },
+  { keys: ['perplexity'], title: 'Perplexity', url: 'https://www.perplexity.ai/', snippet: 'Site oficial. Busca com respostas de IA.' },
+  { keys: ['deepseek'], title: 'DeepSeek', url: 'https://chat.deepseek.com/', snippet: 'Site oficial. Assistente de IA da DeepSeek.' },
+  { keys: ['meta ai'], title: 'Meta AI', url: 'https://www.meta.ai/', snippet: 'Site oficial. Assistente de IA da Meta.' },
+  { keys: ['mistral', 'le chat'], title: 'Le Chat (Mistral)', url: 'https://chat.mistral.ai/', snippet: 'Site oficial. Assistente de IA da Mistral.' },
+  { keys: ['onood news', 'onood', 'onoodnews'], title: 'Onood News', url: 'https://www.onoodnews.com.br/', snippet: 'Site da Onood News.' },
+];
+
+function norm(s) {
+  return ' ' + String(s || '')
+    .toLowerCase()
+    .normalize('NFD')
+    .replace(/[̀-ͯ]/g, '')
+    .replace(/[^a-z0-9]+/g, ' ')
+    .trim() + ' ';
+}
+
+// Devolve os sites famosos cujo nome aparece como palavra inteira na busca.
+function featuredFor(q) {
+  const nq = norm(q);
+  return FEATURED.filter((site) => site.keys.some((k) => nq.includes(norm(k)))).slice(0, 3);
+}
+
+function sameSite(a, b) {
+  try {
+    const x = new URL(a);
+    const y = new URL(b);
+    const h = (u) => u.hostname.replace(/^www\./, '');
+    return h(x) === h(y) && x.pathname.replace(/\/$/, '') === y.pathname.replace(/\/$/, '');
+  } catch (e) { return false; }
+}
+
 module.exports = async (req, res) => {
   const q = String((req.query && req.query.q) || '').trim().slice(0, 200);
   if (!q) {
     res.status(400).json({ error: 'falta o parametro q', results: [] });
     return;
   }
+
+  const top = featuredFor(q).map(({ title, url, snippet }) => ({ title, url, snippet }));
 
   const providers = [];
   if (process.env.SERPER_API_KEY) providers.push(['Serper', serper]);
@@ -147,17 +193,21 @@ module.exports = async (req, res) => {
 
   for (const [name, fn] of providers) {
     try {
-      const results = await fn(q);
-      if (results.length) {
+      const found = await fn(q);
+      if (found.length) {
+        // tira da lista o que já está fixado no topo
+        const rest = found.filter((r) => !top.some((t) => sameSite(t.url, r.url)));
         res.setHeader('Cache-Control', 's-maxage=300, stale-while-revalidate=600');
-        res.status(200).json({ source: name, results });
+        res.status(200).json({ source: name, results: top.concat(rest) });
         return;
       }
     } catch (e) {
       // tenta o próximo
     }
   }
-  res.status(200).json({ source: '', results: [] });
+  // nenhuma fonte respondeu: ainda mostra os sites famosos, se houver
+  res.status(200).json({ source: top.length ? 'Yahoo!Core' : '', results: top });
 };
 
 module.exports.parseDDG = parseDDG; // usado só nos testes
+module.exports.featuredFor = featuredFor; // usado só nos testes
