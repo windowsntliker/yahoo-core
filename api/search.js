@@ -150,7 +150,14 @@ const FEATURED = [
   { keys: ['deepseek'], title: 'DeepSeek', url: 'https://chat.deepseek.com/', snippet: 'Site oficial. Assistente de IA da DeepSeek.' },
   { keys: ['meta ai'], title: 'Meta AI', url: 'https://www.meta.ai/', snippet: 'Site oficial. Assistente de IA da Meta.' },
   { keys: ['mistral', 'le chat'], title: 'Le Chat (Mistral)', url: 'https://chat.mistral.ai/', snippet: 'Site oficial. Assistente de IA da Mistral.' },
-  { keys: ['onood news', 'onood', 'onoodnews'], title: 'Onood News', url: 'https://www.onoodnews.com.br/', snippet: 'Site da Onood News.' },
+  {
+    keys: ['onood news', 'onood', 'onoodnews'],
+    title: 'Onood News',
+    url: 'https://www.onoodnews.com.br/',
+    snippet: 'Futuro em Foco. Apenas Positivo.',
+    // painel de informações (caixa ao lado dos resultados, como no Google)
+    panel: { title: 'Onood News', text: 'Futuro em Foco. Apenas Positivo.', label: 'www.onoodnews.com.br' },
+  },
 ];
 
 function norm(s) {
@@ -184,7 +191,10 @@ module.exports = async (req, res) => {
     return;
   }
 
-  const top = featuredFor(q).map(({ title, url, snippet }) => ({ title, url, snippet }));
+  const matched = featuredFor(q);
+  const top = matched.map(({ title, url, snippet }) => ({ title, url, snippet }));
+  const withPanel = matched.find((s) => s.panel);
+  const panel = withPanel ? Object.assign({ url: withPanel.url }, withPanel.panel) : null;
 
   const providers = [];
   if (process.env.SERPER_API_KEY) providers.push(['Serper', serper]);
@@ -198,7 +208,7 @@ module.exports = async (req, res) => {
         // tira da lista o que já está fixado no topo
         const rest = found.filter((r) => !top.some((t) => sameSite(t.url, r.url)));
         res.setHeader('Cache-Control', 's-maxage=300, stale-while-revalidate=600');
-        res.status(200).json({ source: name, results: top.concat(rest) });
+        res.status(200).json({ source: name, results: top.concat(rest), panel });
         return;
       }
     } catch (e) {
@@ -206,7 +216,7 @@ module.exports = async (req, res) => {
     }
   }
   // nenhuma fonte respondeu: ainda mostra os sites famosos, se houver
-  res.status(200).json({ source: top.length ? 'Yahoo!Core' : '', results: top });
+  res.status(200).json({ source: top.length ? 'Yahoo!Core' : '', results: top, panel });
 };
 
 module.exports.parseDDG = parseDDG; // usado só nos testes
