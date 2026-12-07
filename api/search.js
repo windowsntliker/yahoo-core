@@ -1,5 +1,6 @@
 // Função serverless da Vercel: GET /api/search?q=termo
-// Tenta, nesta ordem: Brave (se BRAVE_API_KEY existir), DuckDuckGo, Wikipédia.
+// Tenta, nesta ordem: Serper (se SERPER_API_KEY), Brave (se BRAVE_API_KEY), Tavily,
+// DuckDuckGo, Marginalia, Wikipédia. A primeira fonte que devolver resultados vence.
 // Resposta: { source: "nome", results: [{ title, url, snippet }] }
 
 const UA = 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/124.0 Safari/537.36';
@@ -80,6 +81,58 @@ async function wiki(q) {
   }));
 }
 
+// ---------- Serper (Google, chave grátis sem cartão: SERPER_API_KEY) ----------
+async function serper(q) {
+  const r = await fetch('https://google.serper.dev/search', {
+    method: 'POST',
+    headers: { 'X-API-KEY': process.env.SERPER_API_KEY, 'content-type': 'application/json' },
+    body: JSON.stringify({ q, gl: 'br', hl: 'pt-br', num: 20 }),
+    signal: AbortSignal.timeout(8000),
+  });
+  if (!r.ok) throw new Error('serper ' + r.status);
+  const data = await r.json();
+  return (data.organic || []).map((x) => ({
+    title: clean(x.title),
+    url: x.link,
+    snippet: clean(x.snippet),
+  }));
+}
+
+// ---------- Tavily (com TAVILY_API_KEY, ou sem chave no modo keyless) ----------
+async function tavily(q) {
+  const headers = { 'content-type': 'application/json' };
+  if (process.env.TAVILY_API_KEY) headers.Authorization = 'Bearer ' + process.env.TAVILY_API_KEY;
+  else headers['X-Tavily-Access-Mode'] = 'keyless';
+  const r = await fetch('https://api.tavily.com/search', {
+    method: 'POST',
+    headers,
+    body: JSON.stringify({ query: q, max_results: 20 }),
+    signal: AbortSignal.timeout(10000),
+  });
+  if (!r.ok) throw new Error('tavily ' + r.status);
+  const data = await r.json();
+  return (data.results || []).map((x) => ({
+    title: clean(x.title),
+    url: x.url,
+    snippet: clean(x.content).slice(0, 240),
+  }));
+}
+
+// ---------- Marginalia (web independente, chave pública compartilhada) ----------
+async function marginalia(q) {
+  const r = await fetch('https://api2.marginalia-search.com/search?count=20&query=' + encodeURIComponent(q), {
+    headers: { 'API-Key': process.env.MARGINALIA_API_KEY || 'public' },
+    signal: AbortSignal.timeout(8000),
+  });
+  if (!r.ok) throw new Error('marginalia ' + r.status);
+  const data = await r.json();
+  return (data.results || []).map((x) => ({
+    title: clean(x.title),
+    url: x.url,
+    snippet: clean(x.description),
+  }));
+}
+
 module.exports = async (req, res) => {
   const q = String((req.query && req.query.q) || '').trim().slice(0, 200);
   if (!q) {
@@ -88,8 +141,9 @@ module.exports = async (req, res) => {
   }
 
   const providers = [];
+  if (process.env.SERPER_API_KEY) providers.push(['Serper', serper]);
   if (process.env.BRAVE_API_KEY) providers.push(['Brave', brave]);
-  providers.push(['DuckDuckGo', ddg], ['Wikipédia', wiki]);
+  providers.push(['Tavily', tavily], ['DuckDuckGo', ddg], ['Marginalia', marginalia], ['Wikipédia', wiki]);
 
   for (const [name, fn] of providers) {
     try {
