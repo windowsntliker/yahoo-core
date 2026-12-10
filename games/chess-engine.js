@@ -1,4 +1,4 @@
-/* Yahoo!Core Chess: motor de xadrez com regras completas e bot.
+/* Yahoo! Core Chess: motor de xadrez com regras completas e bot.
  *
  * Regras: roque, en passant, promoção, xeque, xeque-mate, afogamento,
  * regra dos 50 lances, repetição tripla e material insuficiente.

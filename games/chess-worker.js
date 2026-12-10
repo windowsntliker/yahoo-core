@@ -1,4 +1,4 @@
-/* Yahoo!Core Chess: roda o bot fora da tela, para a página não travar enquanto ele pensa. */
+/* Yahoo! Core Chess: roda o bot fora da tela, para a página não travar enquanto ele pensa. */
 importScripts('chess-engine.js');
 
 self.onmessage = function (event) {

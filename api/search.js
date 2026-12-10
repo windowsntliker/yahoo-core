@@ -216,7 +216,7 @@ module.exports = async (req, res) => {
     }
   }
   // nenhuma fonte respondeu: ainda mostra os sites famosos, se houver
-  res.status(200).json({ source: top.length ? 'Yahoo!Core' : '', results: top, panel });
+  res.status(200).json({ source: top.length ? 'Yahoo! Core' : '', results: top, panel });
 };
 
 module.exports.parseDDG = parseDDG; // usado só nos testes

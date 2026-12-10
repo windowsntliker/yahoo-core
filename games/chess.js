@@ -1,4 +1,4 @@
-/* Yahoo!Core Chess: tela do jogo. Depende de chess-engine.js. */
+/* Yahoo! Core Chess: tela do jogo. Depende de chess-engine.js. */
 (function () {
   'use strict';
 
@@ -611,7 +611,7 @@
   /* ---------- início ---------- */
 
   loadSettings();
-  log('*** Bem-vindo ao Yahoo!Core Chess.');
+  log('*** Bem-vindo ao Yahoo! Core Chess.');
   log('*** Você entrou na mesa.');
   log('*** Core Bot entrou na mesa.');
   newGame();

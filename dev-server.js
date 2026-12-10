@@ -138,6 +138,6 @@ server.on('error', (error) => {
 });
 
 server.listen(PORT, '127.0.0.1', () => {
-  console.log(`Yahoo!Core rodando em http://127.0.0.1:${PORT}`);
+  console.log(`Yahoo! Core rodando em http://127.0.0.1:${PORT}`);
   console.log('Pressione Ctrl+C para parar.');
 });

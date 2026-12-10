@@ -1,4 +1,4 @@
-# Yahoo!Core
+# Yahoo! Core
 
 Buscador com cara de portal de 2009. O site é estático; a busca é uma função Node.js em `api/search.js`.
 
@@ -31,9 +31,9 @@ set PORT=3001 && npm start
 
 As variáveis são opcionais. Sem chave, a busca cai para Tavily, DuckDuckGo, Marginalia ou Wikipédia.
 
-## Yahoo!Core Games
+## Yahoo! Core Games
 
-A aba **Games** leva a `/games/`. Por enquanto só existe o **Yahoo!Core Chess** (`/games/chess.html`): xadrez contra o bot, tabuleiro roxo, em três dificuldades (Fácil, Médio, Difícil).
+A aba **Games** leva a `/games/`. Por enquanto só existe o **Yahoo! Core Chess** (`/games/chess.html`): xadrez contra o bot, tabuleiro roxo, em três dificuldades (Fácil, Médio, Difícil).
 
 - Regras completas: roque, en passant, promoção, xeque-mate, afogamento, 50 lances, repetição e material insuficiente.
 - Clique na peça e na casa de destino, ou arraste.

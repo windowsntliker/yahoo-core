@@ -275,7 +275,7 @@
   function showHome() {
     results.hidden = true;
     home.hidden = false;
-    document.title = 'Yahoo!Core — busca na web';
+    document.title = 'Yahoo! Core — busca na web';
     results.classList.remove('is-loading');
     results.removeAttribute('aria-busy');
     resultsVia.textContent = '';
@@ -289,7 +289,7 @@
   }
 
   function setElsewhere(q) {
-    elseNote.textContent = q ? 'Abrir "' + q + '" fora daqui.' : 'Fora do Yahoo!Core.';
+    elseNote.textContent = q ? 'Abrir "' + q + '" fora daqui.' : 'Fora do Yahoo! Core.';
     $$('.alt-list a[data-home]').forEach(function (link) {
       link.href = q
         ? link.getAttribute('data-search') + encodeURIComponent(q)
@@ -435,7 +435,7 @@
     input.value = q;
     showResults();
     setElsewhere(q);
-    document.title = q + ' — Yahoo!Core';
+    document.title = q + ' — Yahoo! Core';
 
     if (state.q === q && state.items.length) {
       render(page);
