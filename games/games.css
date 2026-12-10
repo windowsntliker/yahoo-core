@@ -414,18 +414,6 @@ symbol .e { fill: var(--pd); stroke: none; }
 }
 .game-card-art span { background: rgba(255, 255, 255, .34); }
 .game-card-art span.d { background: rgba(48, 0, 110, .26); }
-.game-art-tag {
-  position: absolute;
-  top: 8px;
-  left: 10px;
-  z-index: 3;
-  color: #fff;
-  font-size: 9px;
-  font-weight: 700;
-  letter-spacing: .09em;
-  text-shadow: 0 1px 3px rgba(24, 0, 60, .9);
-  text-transform: uppercase;
-}
 .game-art-piece {
   position: absolute;
   top: 50%;
@@ -447,14 +435,6 @@ symbol .e { fill: var(--pd); stroke: none; }
   align-items: flex-start;
   min-width: 0;
   padding: 14px 16px 13px;
-}
-.game-card-kicker {
-  color: #777;
-  font-size: 9px;
-  font-weight: 700;
-  letter-spacing: .08em;
-  line-height: 1.2;
-  text-transform: uppercase;
 }
 .game-card-body strong {
   margin-top: 2px;
