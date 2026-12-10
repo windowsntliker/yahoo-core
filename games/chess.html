@@ -1,0 +1,186 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Yahoo!Core Chess — jogue xadrez contra o bot</title>
+  <meta name="description" content="Yahoo!Core Chess: xadrez contra o bot, sem cadastro. Projeto de fã.">
+  <link rel="icon" href="../favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="../style.css">
+  <link rel="stylesheet" href="games.css">
+</head>
+<body class="games-page">
+  <a class="skip" href="#main">Pular para o jogo</a>
+
+  <!-- peças: cada uma usa as cores definidas por --pf (preenchimento), --ps (contorno) e --pd (detalhes) -->
+  <svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">
+    <defs>
+      <symbol id="p-P" viewBox="0 0 100 100">
+        <circle cx="50" cy="29" r="12"/>
+        <path d="M41 42 h18 c0 6 -2 9 -5 11 c8 6 14 14 14 25 h-36 c0 -11 6 -19 14 -25 c-3 -2 -5 -5 -5 -11z"/>
+        <path d="M26 90 v-7 c0 -3 3 -5 6 -5 h36 c3 0 6 2 6 5 v7z"/>
+      </symbol>
+      <symbol id="p-R" viewBox="0 0 100 100">
+        <path d="M29 22 h9 v7 h8 v-7 h8 v7 h8 v-7 h9 v22 h-42z"/>
+        <path d="M33 44 h34 l3 12 l-2 22 h-36 l-2 -22z"/>
+        <path d="M25 90 v-7 c0 -3 3 -5 6 -5 h38 c3 0 6 2 6 5 v7z"/>
+        <path class="d" d="M30 44 h40"/>
+      </symbol>
+      <symbol id="p-N" viewBox="0 0 100 100">
+        <path d="M29 90 c0 -22 4 -34 15 -45 c-5 -1 -9 1 -13 6 l-6 -5 l9 -17 c5 -9 13 -15 25 -14 l-2 8 c14 3 21 17 20 36 c-1 10 -1 20 -1 31z"/>
+                <circle class="e" cx="55" cy="30" r="3"/>
+        <path class="d" d="M33 47 l8 -2 M44 22 c4 -2 8 -2 11 0"/>
+      </symbol>
+      <symbol id="p-B" viewBox="0 0 100 100">
+        <circle cx="50" cy="13" r="5.5"/>
+        <path d="M50 19 c11 10 18 22 12 34 c-2 4 -1 6 2 11 l3 12 h-34 l3 -12 c3 -5 4 -7 2 -11 c-6 -12 1 -24 12 -34z"/>
+        <path d="M26 90 v-7 c0 -3 3 -5 6 -5 h36 c3 0 6 2 6 5 v7z"/>
+        <path class="d" d="M44 33 l12 12"/>
+      </symbol>
+      <symbol id="p-Q" viewBox="0 0 100 100">
+        <circle cx="20" cy="26" r="5"/><circle cx="35" cy="19" r="5"/><circle cx="50" cy="16" r="5"/><circle cx="65" cy="19" r="5"/><circle cx="80" cy="26" r="5"/>
+        <path d="M22 30 l11 36 l4 -34 l8 32 l5 -34 l5 34 l8 -32 l4 34 l11 -36 l-6 47 h-48z"/>
+        <path d="M26 90 v-7 c0 -3 3 -5 6 -5 h36 c3 0 6 2 6 5 v7z"/>
+        <path class="d" d="M31 68 h38"/>
+      </symbol>
+      <symbol id="p-K" viewBox="0 0 100 100">
+        <path d="M45 6 h10 v8 h8 v10 h-8 v8 h-10 v-8 h-8 v-10 h8z"/>
+        <path d="M50 32 c14 8 25 18 22 34 l4 12 h-52 l4 -12 c-3 -16 8 -26 22 -34z"/>
+        <path d="M25 90 v-7 c0 -3 3 -5 6 -5 h38 c3 0 6 2 6 5 v7z"/>
+        <path class="d" d="M32 66 h36"/>
+      </symbol>
+    </defs>
+  </svg>
+
+  <div id="page">
+    <header id="top">
+      <div class="masthead">
+        <a href="../" id="logo" aria-label="Yahoo!Core, página inicial">
+          <img src="../logo.png" alt="Yahoo!Core" width="230" height="46">
+        </a>
+        <div class="search-area">
+          <nav class="search-tabs" aria-label="Seções">
+            <a class="tab" href="../">Web</a>
+            <a class="tab on" href="./" aria-current="page">Games</a>
+            <span class="tab soon" title="Ainda não disponível">Imagens</span>
+            <span class="tab soon" title="Ainda não disponível">Vídeo</span>
+          </nav>
+          <form id="searchForm" action="/" method="get" role="search">
+            <label class="sr-only" for="q">Pesquisar na web</label>
+            <input type="search" name="q" id="q" autocomplete="off" placeholder="Pesquise na web">
+            <button type="submit">Buscar na web</button>
+          </form>
+        </div>
+      </div>
+      <div class="sub-bar">
+        <a href="./" class="sub-home">Yahoo!Core Games</a>
+        <div class="sub-links">
+          <span class="sub-note">Chess</span>
+          <span class="sub-sep" aria-hidden="true">|</span>
+          <a href="../">Voltar à busca</a>
+        </div>
+      </div>
+    </header>
+
+    <main id="main" class="chess-main">
+      <h1 class="game-title">
+        <span class="gt-games">GAMES</span>
+        <svg class="gt-rook" width="26" height="26" viewBox="0 0 100 100" aria-hidden="true"><use href="#p-R" class="pc-w"/></svg>
+        <span class="gt-chess">CHESS</span>
+      </h1>
+
+      <div class="applet" id="applet">
+        <div class="applet-body">
+          <!-- coluna de botões -->
+          <div class="ctrl" role="group" aria-label="Controles da partida">
+            <button type="button" class="cbtn" id="btnNew">Nova partida</button>
+            <button type="button" class="cbtn" id="btnUndo">Desfazer lance</button>
+            <button type="button" class="cbtn" id="btnResign">Desistir</button>
+            <button type="button" class="cbtn" id="btnDraw">Oferecer empate</button>
+            <button type="button" class="cbtn" id="btnSwap">Trocar de lado</button>
+
+            <div class="clabel">Dificuldade</div>
+            <select id="selLevel" class="csel" aria-label="Dificuldade do bot">
+              <option value="facil">Fácil</option>
+              <option value="medio" selected>Médio</option>
+              <option value="dificil">Difícil</option>
+            </select>
+
+            <div class="clabel">Opções</div>
+            <label class="copt"><input type="checkbox" id="optLast" checked> Último lance</label>
+            <label class="copt"><input type="checkbox" id="optHints" checked> Dicas de lance</label>
+            <label class="copt"><input type="checkbox" id="optSound" checked> Som</label>
+
+            <div class="cspacer"></div>
+            <button type="button" class="cbtn" id="btnHelp">Ajuda</button>
+            <a class="cbtn cbtn-link" href="./">Sair</a>
+          </div>
+
+          <!-- tabuleiro -->
+          <div class="board-col">
+            <div class="board-frame" id="frame">
+              <div class="coords coords-ranks" id="ranks" aria-hidden="true"></div>
+              <div class="coords coords-files" id="files" aria-hidden="true"></div>
+              <div class="board" id="board" role="grid" aria-label="Tabuleiro de xadrez"></div>
+              <div class="promo" id="promo" hidden role="dialog" aria-label="Escolha a peça da promoção"></div>
+              <div class="result" id="result" hidden role="status">
+                <strong id="resultTitle"></strong>
+                <span id="resultText"></span>
+                <button type="button" class="cbtn" id="btnRematch">Revanche</button>
+              </div>
+            </div>
+            <p class="board-status" id="status" aria-live="polite">Carregando...</p>
+          </div>
+
+          <!-- jogadores e lances -->
+          <div class="side">
+            <div class="player player-top">
+              <span class="avatar avatar-bot" aria-hidden="true"></span>
+              <span class="pname">Core Bot</span>
+              <span class="pcolor" id="botColor">Pretas</span>
+            </div>
+
+            <div class="moves-box" id="movesBox">
+              <table class="moves" aria-label="Lances da partida">
+                <thead><tr><th class="mn"></th><th>Brancas</th><th>Pretas</th></tr></thead>
+                <tbody id="moves"></tbody>
+              </table>
+            </div>
+
+            <div class="player player-bottom">
+              <span class="pcolor" id="youColor">Brancas</span>
+              <span class="pname">Você</span>
+              <span class="avatar avatar-you" aria-hidden="true"></span>
+            </div>
+          </div>
+        </div>
+
+        <div class="chat" id="log" aria-live="polite"></div>
+        <div class="applet-foot" id="appletFoot">Pronto</div>
+      </div>
+
+      <dialog id="help" class="help">
+        <h2>Como jogar</h2>
+        <ul>
+          <li>Clique numa peça sua e depois na casa de destino. Também dá para arrastar.</li>
+          <li>Os pontinhos mostram para onde a peça pode ir (desligue em "Dicas de lance").</li>
+          <li>Roque: mova o rei duas casas em direção à torre.</li>
+          <li>Promoção: o peão que chega ao fim do tabuleiro vira outra peça à sua escolha.</li>
+          <li>Empate: o bot só aceita se não estiver em vantagem. Também há empate por afogamento, repetição, 50 lances e material insuficiente.</li>
+          <li>Dificuldade: Fácil comete erros, Médio joga bem, Difícil pensa por mais tempo.</li>
+        </ul>
+        <form method="dialog"><button class="cbtn">Fechar</button></form>
+      </dialog>
+    </main>
+  </div>
+
+  <footer id="foot">
+    <div class="foot-inner">
+      <p class="copy">© 2026 Yahoo!Core. Projeto independente, sem vínculo com o Yahoo.</p>
+    </div>
+  </footer>
+
+  <script src="chess-engine.js"></script>
+  <script src="chess.js"></script>
+</body>
+</html>

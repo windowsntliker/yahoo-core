@@ -1,0 +1,75 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Yahoo!Core Games</title>
+  <meta name="description" content="Yahoo!Core Games: jogos simples no navegador, sem cadastro. Por enquanto, só o Chess.">
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="/style.css">
+  <link rel="stylesheet" href="/games/games.css">
+</head>
+<body class="games-page">
+  <a class="skip" href="#main">Pular para o conteúdo</a>
+
+  <div id="page">
+    <header id="top">
+      <div class="masthead">
+        <a href="/" id="logo" aria-label="Yahoo!Core, página inicial">
+          <img src="/logo.png" alt="Yahoo!Core" width="230" height="46">
+        </a>
+        <div class="search-area">
+          <nav class="search-tabs" aria-label="Seções">
+            <a class="tab" href="/">Web</a>
+            <a class="tab on" href="/games/" aria-current="page">Games</a>
+            <span class="tab soon" title="Ainda não disponível">Imagens</span>
+            <span class="tab soon" title="Ainda não disponível">Vídeo</span>
+          </nav>
+          <form id="searchForm" action="/" method="get" role="search">
+            <label class="sr-only" for="q">Pesquisar na web</label>
+            <input type="search" name="q" id="q" autocomplete="off" placeholder="Pesquise na web">
+            <button type="submit">Buscar na web</button>
+          </form>
+        </div>
+      </div>
+      <div class="sub-bar">
+        <a href="/games/" class="sub-home">Yahoo!Core Games</a>
+        <div class="sub-links">
+          <span class="sub-note">sem cadastro</span>
+          <span class="sub-sep" aria-hidden="true">|</span>
+          <a href="/">Voltar à busca</a>
+        </div>
+      </div>
+    </header>
+
+    <main id="main" class="lobby">
+      <section class="panel" aria-labelledby="gamesTitle">
+        <div class="module-head">
+          <h2 id="gamesTitle">Yahoo!Core Games</h2>
+          <span class="module-meta">1 jogo</span>
+        </div>
+        <div class="lobby-grid">
+          <a class="game-card" href="/games/chess.html">
+            <span class="game-card-art" aria-hidden="true"><span></span><span class="d"></span><span></span><span class="d"></span><span></span><span class="d"></span><span></span><span class="d"></span><span class="d"></span><span></span><span class="d"></span><span></span><span class="d"></span><span></span><span class="d"></span><span></span><span></span><span class="d"></span><span></span><span class="d"></span><span></span><span class="d"></span><span></span><span class="d"></span><span class="d"></span><span></span><span class="d"></span><span></span><span class="d"></span><span></span><span class="d"></span><span></span></span>
+            <span class="game-card-body">
+              <strong>Yahoo!Core Chess</strong>
+              <span>Xadrez contra o bot, em três níveis de dificuldade.</span>
+              <em>Jogar »</em>
+            </span>
+          </a>
+        </div>
+        <div class="module-foot">
+          <span>Mais jogos? Um de cada vez.</span>
+          <span>Roda no seu navegador</span>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <footer id="foot">
+    <div class="foot-inner">
+      <p class="copy">© 2026 Yahoo!Core. Projeto independente, sem vínculo com o Yahoo.</p>
+    </div>
+  </footer>
+</body>
+</html>

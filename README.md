@@ -31,6 +31,15 @@ set PORT=3001 && npm start
 
 As variáveis são opcionais. Sem chave, a busca cai para Tavily, DuckDuckGo, Marginalia ou Wikipédia.
 
+## Yahoo!Core Games
+
+A aba **Games** leva a `/games/`. Por enquanto só existe o **Yahoo!Core Chess** (`/games/chess.html`): xadrez contra o bot, tabuleiro roxo, em três dificuldades (Fácil, Médio, Difícil).
+
+- Regras completas: roque, en passant, promoção, xeque-mate, afogamento, 50 lances, repetição e material insuficiente.
+- Clique na peça e na casa de destino, ou arraste.
+- O bot roda num Web Worker (`chess-worker.js`), então a página não trava enquanto ele pensa.
+- Tudo roda no navegador. Não precisa de servidor nem de chave.
+
 ## Estrutura
 
 - `index.html` — página inicial, resultados e diretório
@@ -40,5 +49,9 @@ As variáveis são opcionais. Sem chave, a busca cai para Tavily, DuckDuckGo, Ma
 - `api/search.js` — função serverless da Vercel
 - `logo.png` — marca do projeto
 - `favicon.svg` — ícone da aba
+- `games/index.html` — lista de jogos
+- `games/chess.html`, `games/chess.js`, `games/games.css` — tela do Chess
+- `games/chess-engine.js` — regras do xadrez e inteligência do bot
+- `games/chess-worker.js` — roda o bot em segundo plano
 
 Projeto de fã, sem vínculo com o Yahoo.
