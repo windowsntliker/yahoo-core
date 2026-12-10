@@ -1133,3 +1133,43 @@ a:hover { color: var(--purple); }
   html { scroll-behavior: auto; }
   .results.is-loading .module-head::after { animation: none; }
 }
+
+.img-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(148px, 1fr));
+  gap: 12px 10px;
+  padding: 12px 2px 14px;
+}
+.img-card {
+  display: block;
+  min-width: 0;
+  text-decoration: none;
+}
+.img-card img {
+  display: block;
+  width: 100%;
+  height: 118px;
+  object-fit: cover;
+  border: 1px solid var(--line-soft);
+  background: #ececec;
+}
+.img-card:hover img { border-color: var(--purple); }
+.img-title {
+  display: block;
+  margin-top: 5px;
+  overflow: hidden;
+  color: var(--link);
+  font-size: 11px;
+  line-height: 1.35;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.img-card:hover .img-title { text-decoration: underline; }
+.img-host {
+  display: block;
+  overflow: hidden;
+  color: var(--muted);
+  font-size: 10px;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}

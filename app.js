@@ -2,6 +2,7 @@
   'use strict';
 
   var PER_PAGE = 10;
+  var PER_PAGE_IMAGES = 20;
   var RECENT_KEY = 'yc_recent';
 
   var $ = function (s) { return document.querySelector(s); };
@@ -19,7 +20,7 @@
   var altList = $('.alt-list');
   var elseNote = $('#elseNote');
 
-  var state = { q: '', items: [], source: '', category: 'referencia' };
+  var state = { q: '', items: [], source: '', category: 'referencia', type: 'web', loadedType: '' };
 
   /* ---------- diretório ---------- */
 
@@ -262,6 +263,7 @@
         if (ev.metaKey || ev.ctrlKey || ev.shiftKey || ev.altKey) return;
         ev.preventDefault();
         input.value = term;
+        setTab('web');
         run(term, 1, true);
       });
 
@@ -299,10 +301,44 @@
 
   /* ---------- resultados ---------- */
 
+  function setTab(type) {
+    state.type = type === 'images' ? 'images' : 'web';
+    $$('[data-search-tab]').forEach(function (tab) {
+      var on = tab.getAttribute('data-search-tab') === state.type;
+      tab.classList.toggle('on', on);
+      if (on) tab.setAttribute('aria-current', 'page');
+      else tab.removeAttribute('aria-current');
+    });
+  }
+
+  function renderImages(from, to) {
+    var grid = mk('div', 'img-grid');
+    state.items.slice(from, to).forEach(function (result) {
+      var href = safeUrl(result.url);
+      var src = safeUrl(result.thumb || result.image);
+      if (!href || !src) return;
+      var card = mk('a', 'img-card', '');
+      card.href = href;
+      card.target = '_blank';
+      card.rel = 'noopener noreferrer';
+      var img = document.createElement('img');
+      img.src = src;
+      img.alt = result.title || '';
+      img.loading = 'lazy';
+      img.referrerPolicy = 'no-referrer';
+      card.appendChild(img);
+      card.appendChild(mk('span', 'img-title', result.title || href));
+      card.appendChild(mk('span', 'img-host', displayUrl(href)));
+      grid.appendChild(card);
+    });
+    resultsBody.appendChild(grid);
+  }
+
   function render(page) {
     var items = state.items;
     var total = items.length;
-    var pages = Math.max(1, Math.ceil(total / PER_PAGE));
+    var perPage = state.type === 'images' ? PER_PAGE_IMAGES : PER_PAGE;
+    var pages = Math.max(1, Math.ceil(total / perPage));
     page = Math.min(Math.max(1, page), pages);
 
     resultsHead.textContent = '';
@@ -326,14 +362,17 @@
       return;
     }
 
-    var from = (page - 1) * PER_PAGE;
-    var to = Math.min(from + PER_PAGE, total);
+    var from = (page - 1) * perPage;
+    var to = Math.min(from + perPage, total);
 
     var line = mk('p', 'query-line', 'Resultados para ');
     line.appendChild(mk('strong', null, '"' + state.q + '"'));
     resultsHead.appendChild(line);
     resultsHead.appendChild(mk('p', 'result-meta', from + 1 + ' a ' + to + ' de ' + total + (total === 1 ? ' resultado' : ' resultados')));
 
+    if (state.type === 'images') {
+      renderImages(from, to);
+    } else {
     items.slice(from, to).forEach(function (result) {
       var href = safeUrl(result.url);
       if (!href) return;
@@ -350,6 +389,7 @@
       if (snippet) box.appendChild(mk('p', 'snip', snippet));
       resultsBody.appendChild(box);
     });
+    }
 
     if (pages > 1) {
       if (page > 1) pager.appendChild(pageLink('Anterior', page - 1, 'step'));
@@ -370,7 +410,7 @@
 
   function pageLink(text, page, extraClass) {
     var link = mk('a', extraClass || null, text);
-    link.href = '/?q=' + encodeURIComponent(state.q) + (page > 1 ? '&p=' + page : '');
+    link.href = '/?q=' + encodeURIComponent(state.q) + (state.type === 'images' ? '&t=images' : '') + (page > 1 ? '&p=' + page : '');
     link.dataset.page = page;
     return link;
   }
@@ -418,9 +458,10 @@
   function run(q, page, push) {
     q = String(q || '').trim();
     page = Math.max(1, parseInt(page, 10) || 1);
+    var type = state.type;
 
     if (!q) {
-      if (push) history.pushState({}, '', '/');
+      if (push) history.pushState({}, '', type === 'images' ? '/?t=images' : '/');
       input.value = '';
       showHome();
       window.scrollTo(0, 0);
@@ -428,7 +469,7 @@
     }
 
     if (push) {
-      var url = '/?q=' + encodeURIComponent(q) + (page > 1 ? '&p=' + page : '');
+      var url = '/?q=' + encodeURIComponent(q) + (type === 'images' ? '&t=images' : '') + (page > 1 ? '&p=' + page : '');
       history.pushState({}, '', url);
     }
 
@@ -437,7 +478,7 @@
     setElsewhere(q);
     document.title = q + ' — Yahoo! Core';
 
-    if (state.q === q && state.items.length) {
+    if (state.q === q && state.loadedType === type && state.items.length) {
       render(page);
       window.scrollTo(0, 0);
       return;
@@ -446,6 +487,7 @@
     state.q = q;
     state.items = [];
     state.source = '';
+    state.loadedType = '';
 
     results.classList.add('is-loading');
     results.setAttribute('aria-busy', 'true');
@@ -459,7 +501,7 @@
     renderPulse();
     window.scrollTo(0, 0);
 
-    fetch('/api/search?q=' + encodeURIComponent(q), {
+    fetch('/api/search?q=' + encodeURIComponent(q) + (type === 'images' ? '&type=images' : ''), {
       headers: { Accept: 'application/json' }
     })
       .then(function (response) {
@@ -467,17 +509,20 @@
         return response.json();
       })
       .then(function (data) {
-        if (state.q !== q) return;
+        if (state.q !== q || state.type !== type) return;
         state.items = (data.results || []).filter(function (result) {
-          return result && typeof result.url === 'string';
+          if (!result || typeof result.url !== 'string') return false;
+          if (type === 'images') return !!(result.thumb || result.image);
+          return true;
         });
+        state.loadedType = type;
         state.source = data.source || '';
         results.classList.remove('is-loading');
         results.removeAttribute('aria-busy');
         render(page);
       })
       .catch(function () {
-        if (state.q !== q) return;
+        if (state.q !== q || state.type !== type) return;
         results.classList.remove('is-loading');
         results.removeAttribute('aria-busy');
         showError(page);
@@ -485,7 +530,7 @@
   }
 
   function goHome(push) {
-    if (push) history.pushState({}, '', '/');
+    if (push) history.pushState({}, '', state.type === 'images' ? '/?t=images' : '/');
     input.value = '';
     showHome();
     window.scrollTo(0, 0);
@@ -496,6 +541,21 @@
   form.addEventListener('submit', function (ev) {
     ev.preventDefault();
     run(input.value, 1, true);
+  });
+
+  $$('[data-search-tab]').forEach(function (tab) {
+    tab.addEventListener('click', function (ev) {
+      if (ev.metaKey || ev.ctrlKey || ev.shiftKey || ev.altKey) return;
+      ev.preventDefault();
+      var type = tab.getAttribute('data-search-tab') === 'images' ? 'images' : 'web';
+      setTab(type);
+      if (state.q) {
+        run(state.q, 1, true);
+      } else {
+        history.pushState({}, '', type === 'images' ? '/?t=images' : '/');
+        showHome();
+      }
+    });
   });
 
   pager.addEventListener('click', function (ev) {
@@ -531,7 +591,7 @@
     if (!DIRECTORY[key]) return;
 
     if (!results.hidden) {
-      history.pushState({}, '', '/');
+      history.pushState({}, '', state.type === 'images' ? '/?t=images' : '/');
       input.value = '';
       showHome();
       window.scrollTo(0, 0);
@@ -564,6 +624,7 @@
     var params = new URLSearchParams(location.search);
     var q = params.get('q');
     var page = parseInt(params.get('p'), 10) || 1;
+    setTab(params.get('t') === 'images' ? 'images' : 'web');
 
     if (q) {
       run(q, page, false);
