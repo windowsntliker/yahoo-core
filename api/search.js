@@ -133,6 +133,40 @@ async function marginalia(q) {
   }));
 }
 
+async function openverseImages(q) {
+  const url = 'https://api.openverse.org/v1/images/?q=' + encodeURIComponent(q) + '&page_size=30';
+  const r = await fetch(url, { headers: { 'user-agent': UA }, signal: AbortSignal.timeout(10000) });
+  if (!r.ok) throw new Error('openverse ' + r.status);
+  const data = await r.json();
+  return (data.results || []).map((x) => ({
+    title: clean(x.title) || 'Imagem',
+    url: x.foreign_landing_url || x.url,
+    image: x.url,
+    thumb: x.thumbnail || x.url,
+    width: x.width || 0,
+    height: x.height || 0
+  })).filter((x) => /^https?:\/\//.test(x.image || '') && /^https?:\/\//.test(x.url || ''));
+}
+
+async function wikiImages(q) {
+  const url = 'https://commons.wikimedia.org/w/api.php?action=query&generator=search&gsrsearch=' + encodeURIComponent(q) + '&gsrnamespace=6&gsrlimit=30&prop=imageinfo&iiprop=url%7Csize&iiurlwidth=400&format=json';
+  const r = await fetch(url, { headers: { 'user-agent': 'YahooCore/0.3' }, signal: AbortSignal.timeout(8000) });
+  if (!r.ok) throw new Error('wiki ' + r.status);
+  const data = await r.json();
+  const pages = Object.values((data.query && data.query.pages) || {});
+  return pages.map((x) => {
+    const info = (x.imageinfo || [])[0] || {};
+    return {
+      title: clean(String(x.title || '').replace(/^File:/, '').replace(/\.[a-z0-9]+$/i, '')) || 'Imagem',
+      url: info.descriptionurl || '',
+      image: info.url || '',
+      thumb: info.thumburl || info.url || '',
+      width: info.width || 0,
+      height: info.height || 0
+    };
+  }).filter((x) => /^https?:\/\//.test(x.image || '') && /^https?:\/\//.test(x.url || ''));
+}
+
 // ---------- Sites famosos (aparecem no topo quando o nome está na busca) ----------
 // Para adicionar um site: copie uma linha e mude. "keys" são os nomes que ativam o site.
 const FEATURED = [
@@ -188,6 +222,22 @@ module.exports = async (req, res) => {
   const q = String((req.query && req.query.q) || '').trim().slice(0, 200);
   if (!q) {
     res.status(400).json({ error: 'falta o parametro q', results: [] });
+    return;
+  }
+
+  if (String((req.query && req.query.type) || '') === 'images') {
+    const imageProviders = [['Openverse', openverseImages], ['Wikimedia Commons', wikiImages]];
+    for (const [name, fn] of imageProviders) {
+      try {
+        const found = await fn(q);
+        if (found.length) {
+          res.setHeader('Cache-Control', 's-maxage=300, stale-while-revalidate=600');
+          res.status(200).json({ source: name, type: 'images', results: found });
+          return;
+        }
+      } catch (e) {}
+    }
+    res.status(200).json({ source: '', type: 'images', results: [] });
     return;
   }
 
