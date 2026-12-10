@@ -379,33 +379,119 @@ symbol .e { fill: var(--pd); stroke: none; }
 .lobby { padding-top: 12px; }
 .lobby-grid {
   display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
-  gap: 10px;
+  gap: 8px;
   padding: 10px;
 }
 .game-card {
-  display: flex;
-  flex-direction: column;
+  display: grid;
+  grid-template-columns: 320px minmax(0, 1fr);
   border: 1px solid var(--line);
   background: #fff;
   color: var(--ink);
   text-decoration: none;
 }
-.game-card:hover { border-color: var(--purple); color: var(--ink); }
+.game-card:hover {
+  border-color: var(--purple);
+  color: var(--ink);
+  text-decoration: none;
+}
 .game-card-art {
+  position: relative;
   display: grid;
   grid-template-columns: repeat(8, 1fr);
   aspect-ratio: 2 / 1;
-  background: var(--board-light);
   overflow: hidden;
+  border-right: 1px solid #6e35c7;
+  background: linear-gradient(135deg, #8a52e0 0%, #5f01d1 55%, #43008f 100%);
 }
-.game-card-art span { background: var(--board-light); }
-.game-card-art span.d { background: var(--board-dark); }
-.game-card-body { padding: 9px 10px 11px; }
-.game-card-body strong { display: block; color: var(--link); font-size: 15px; text-decoration: underline; }
+.game-card-art::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: 2;
+  background: linear-gradient(180deg, rgba(255, 255, 255, .3), rgba(255, 255, 255, 0) 42%, rgba(0, 0, 0, .3));
+  pointer-events: none;
+}
+.game-card-art span { background: rgba(255, 255, 255, .34); }
+.game-card-art span.d { background: rgba(48, 0, 110, .26); }
+.game-art-tag {
+  position: absolute;
+  top: 8px;
+  left: 10px;
+  z-index: 3;
+  color: #fff;
+  font-size: 9px;
+  font-weight: 700;
+  letter-spacing: .09em;
+  text-shadow: 0 1px 3px rgba(24, 0, 60, .9);
+  text-transform: uppercase;
+}
+.game-art-piece {
+  position: absolute;
+  top: 50%;
+  right: 18px;
+  z-index: 3;
+  width: 94px;
+  height: 94px;
+  transform: translateY(-47%);
+  fill: rgba(255, 255, 255, .26);
+  stroke: rgba(255, 255, 255, .55);
+  stroke-width: 2.5;
+  stroke-linejoin: round;
+  filter: drop-shadow(0 2px 3px rgba(0, 0, 0, .25));
+  pointer-events: none;
+}
+.game-card-body {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  min-width: 0;
+  padding: 14px 16px 13px;
+}
+.game-card-kicker {
+  color: #777;
+  font-size: 9px;
+  font-weight: 700;
+  letter-spacing: .08em;
+  line-height: 1.2;
+  text-transform: uppercase;
+}
+.game-card-body strong {
+  margin-top: 2px;
+  color: var(--link);
+  font-size: 21px;
+  line-height: 1.15;
+  text-decoration: underline;
+}
 .game-card:hover strong { color: var(--purple); }
-.game-card-body span { display: block; margin-top: 3px; color: var(--muted); font-size: 12px; }
-.game-card-body em { display: block; margin-top: 7px; color: var(--purple); font-size: 12px; font-style: normal; font-weight: 700; }
+.game-card-desc {
+  max-width: 54ch;
+  margin-top: 6px;
+  color: var(--soft);
+  font-size: 12px;
+  line-height: 1.45;
+}
+.game-card-meta {
+  margin-top: 8px;
+  color: var(--faint);
+  font-size: 10px;
+}
+.game-card-meta i {
+  margin: 0 4px;
+  color: #b0b0b0;
+  font-style: normal;
+}
+.game-card-cta {
+  margin-top: auto;
+  padding: 4px 10px;
+  border: 1px solid #b29d00;
+  background: linear-gradient(#ffe463, #f5c400);
+  color: #111;
+  font-size: 11px;
+  font-weight: 700;
+  line-height: 1.4;
+}
+.game-card:hover .game-card-cta { background: linear-gradient(#ffec87, #f9ce1b); }
 
 /* ---------- telas pequenas ---------- */
 @media (max-width: 860px) {
@@ -432,4 +518,13 @@ symbol .e { fill: var(--pd); stroke: none; }
   .moves-box { min-height: 130px; max-height: 190px; }
   .gt-games, .gt-chess { font-size: 19px; }
   .promo-btn { width: 56px; height: 56px; }
+  .lobby-grid { padding: 8px; }
+  .game-card { grid-template-columns: minmax(0, 1fr); }
+  .game-card-art {
+    border-right: 0;
+    border-bottom: 1px solid #6e35c7;
+  }
+  .game-card-body { padding: 11px 12px 12px; }
+  .game-card-body strong { font-size: 18px; }
+  .game-card-cta { margin-top: 10px; }
 }
