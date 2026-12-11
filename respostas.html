@@ -1,0 +1,210 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Yahoo! Core Respostas — perguntas e respostas</title>
+  <meta name="description" content="Yahoo! Core Respostas: a comunidade de perguntas e respostas. Teste de interface local.">
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="/style.css">
+  <link rel="stylesheet" href="/respostas.css">
+</head>
+<body>
+  <a class="skip" href="#main">Pular para o conteúdo</a>
+
+  <div id="page">
+    <header id="top">
+      <div class="masthead">
+        <a href="/" id="logo" aria-label="Yahoo! Core, página inicial">
+          <img src="/logo.png" alt="Yahoo! Core" width="230" height="53">
+        </a>
+        <div class="search-area">
+          <nav class="search-tabs" aria-label="Seções">
+            <a class="tab" href="/" data-search-tab="web">Web</a>
+            <a class="tab" href="games/">Games</a>
+            <a class="tab" href="/?t=images" data-search-tab="images">Imagens</a>
+            <a class="tab on" href="/respostas.html" aria-current="page">Respostas</a>
+            <span class="tab soon" title="Ainda não disponível">Vídeo</span>
+            <span class="tab soon" title="Ainda não disponível">Local</span>
+            <span class="tab soon" title="Ainda não disponível">Compras</span>
+            <span class="tab soon" title="Ainda não disponível">Mais</span>
+          </nav>
+          <form id="searchForm" action="/" method="get" role="search">
+            <label class="sr-only" for="q">Pesquisar na web</label>
+            <input type="search" name="q" id="q" autocomplete="off" placeholder="Pesquise na web">
+            <button type="submit">Buscar na web</button>
+          </form>
+        </div>
+      </div>
+      <div class="sub-bar">
+        <a href="/respostas.html" class="sub-home">Yahoo! Core Respostas</a>
+        <div class="sub-links">
+          <button type="button" id="loginBtn" class="link-button">Entrar</button>
+          <button type="button" id="logoutBtn" class="link-button" hidden>Sair</button>
+          <span class="sub-sep" aria-hidden="true">|</span>
+          <span class="sub-note">a comunidade responde</span>
+        </div>
+      </div>
+    </header>
+
+    <div class="layout">
+      <aside class="rail rail-left" aria-label="Categorias">
+        <section class="panel" aria-labelledby="respCatTitle">
+          <div class="module-head">
+            <h2 id="respCatTitle">Categorias</h2>
+            <span class="module-meta" id="respCatCount"></span>
+          </div>
+          <div class="cat-list" id="respCatList" role="tablist" aria-label="Categorias das perguntas"></div>
+        </section>
+
+        <section class="panel" aria-labelledby="respMeTitle">
+          <div class="module-head">
+            <h2 id="respMeTitle">Seu perfil</h2>
+            <span class="module-meta">teste local</span>
+          </div>
+          <div class="resp-me">
+            <span class="resp-avatar" id="respAvatar" aria-hidden="true">V</span>
+            <div>
+              <strong id="respMyName">Visitante</strong>
+              <span class="resp-me-sub">nível iniciante</span>
+            </div>
+          </div>
+          <ul class="resp-stats">
+            <li><span>Perguntas</span><b id="statQuestions">0</b></li>
+            <li><span>Respostas</span><b id="statAnswers">0</b></li>
+            <li><span>Pontos</span><b id="statPoints">0</b></li>
+          </ul>
+        </section>
+      </aside>
+
+      <main class="main-col" id="main">
+        <section id="listView" class="panel" aria-labelledby="respListTitle">
+          <div class="module-head">
+            <h2 id="respListTitle">Perguntas recentes</h2>
+            <span class="module-meta" id="respListMeta"></span>
+          </div>
+          <div class="resp-tools">
+            <input type="search" id="respFilter" placeholder="Buscar nas perguntas..." aria-label="Buscar nas perguntas">
+            <button type="button" id="askToggle" class="resp-ask-btn">Fazer uma pergunta</button>
+          </div>
+
+          <form id="askForm" class="resp-form" hidden>
+            <div class="resp-field">
+              <label for="askTitle">Pergunta *</label>
+              <input type="text" id="askTitle" maxlength="120" required placeholder="Ex.: Por que meu PC apita ao ligar?">
+            </div>
+            <div class="resp-field-row">
+              <div class="resp-field">
+                <label for="askCategory">Categoria</label>
+                <select id="askCategory"></select>
+              </div>
+              <div class="resp-field">
+                <label for="askName">Seu nome</label>
+                <input type="text" id="askName" maxlength="30" placeholder="Anônimo">
+              </div>
+            </div>
+            <div class="resp-field">
+              <label for="askDetails">Detalhes (opcional)</label>
+              <textarea id="askDetails" rows="3" maxlength="600" placeholder="Conta mais contexto da pergunta..."></textarea>
+            </div>
+            <button type="submit" class="resp-submit">Publicar pergunta</button>
+          </form>
+
+          <ul class="resp-questions" id="questionList"></ul>
+          <p class="resp-empty" id="respEmpty" hidden>Nenhuma pergunta por aqui ainda. Seja a primeira pessoa a perguntar!</p>
+        </section>
+
+        <section id="detailView" class="panel" aria-labelledby="respDetailTitle" hidden>
+          <div class="module-head">
+            <button type="button" id="respBack" class="link-button">« Voltar às perguntas</button>
+            <span class="module-meta" id="respDetailMeta"></span>
+          </div>
+          <div class="resp-detail">
+            <h2 id="respDetailTitle"></h2>
+            <p class="resp-qmeta" id="respQMeta"></p>
+            <p class="resp-qdetails" id="respQDetails"></p>
+          </div>
+          <div class="module-head">
+            <h2>Respostas</h2>
+            <span class="module-meta" id="respAnswerCount"></span>
+          </div>
+          <ul class="resp-answers" id="answerList"></ul>
+
+          <form id="answerForm" class="resp-form">
+            <h3>Sua resposta</h3>
+            <div class="resp-field">
+              <label for="ansName">Seu nome</label>
+              <input type="text" id="ansName" maxlength="30" placeholder="Anônimo">
+            </div>
+            <div class="resp-field">
+              <label for="ansText">Resposta *</label>
+              <textarea id="ansText" rows="4" maxlength="1000" required placeholder="Ajude quem perguntou..."></textarea>
+            </div>
+            <button type="submit" class="resp-submit">Responder</button>
+          </form>
+        </section>
+      </main>
+
+      <aside class="rail rail-right" aria-label="Destaques">
+        <section class="panel" aria-labelledby="respTopTitle">
+          <div class="module-head">
+            <h2 id="respTopTitle">Top contribuidores</h2>
+            <span class="module-meta">da semana</span>
+          </div>
+          <ol class="resp-top" id="respTop"></ol>
+        </section>
+
+        <section class="panel" aria-labelledby="respHowTitle">
+          <div class="module-head">
+            <h2 id="respHowTitle">Como funciona</h2>
+          </div>
+          <ol class="resp-how">
+            <li><b>Pergunte</b> — escolha uma categoria e mande sua dúvida.</li>
+            <li><b>Responda</b> — ajude os outros e ganhe pontos.</li>
+            <li><b>Vote</b> — a melhor resposta vira destaque.</li>
+          </ol>
+        </section>
+      </aside>
+    </div>
+  </div>
+
+  <footer id="foot">
+    <div class="foot-inner">
+      <p class="copy">© 2026 Yahoo! Core. Projeto independente, sem vínculo com o Yahoo. Respostas é um teste de interface local.</p>
+    </div>
+  </footer>
+
+  <div class="resp-login-wrap" id="loginOverlay" hidden>
+    <div class="resp-login-box" role="dialog" aria-modal="true" aria-labelledby="loginTitle">
+      <div class="module-head">
+        <h2 id="loginTitle">Entrar no Yahoo! Core</h2>
+        <button type="button" id="loginClose" class="link-button resp-login-x" aria-label="Fechar">✕</button>
+      </div>
+      <div class="resp-login-tabs" role="tablist" aria-label="Entrar ou criar conta">
+        <button type="button" id="tabEnter" class="resp-login-tab on" role="tab" aria-selected="true">Entrar</button>
+        <button type="button" id="tabCreate" class="resp-login-tab" role="tab" aria-selected="false">Criar conta</button>
+      </div>
+      <form id="loginForm" class="resp-form resp-login-form">
+        <div class="resp-field" id="loginNameWrap" hidden>
+          <label for="loginName">Nome</label>
+          <input type="text" id="loginName" maxlength="30" placeholder="Como você aparece nas respostas">
+        </div>
+        <div class="resp-field">
+          <label for="loginEmail">E-mail</label>
+          <input type="email" id="loginEmail" required placeholder="voce@exemplo.com" autocomplete="email">
+        </div>
+        <div class="resp-field">
+          <label for="loginPass">Senha</label>
+          <input type="password" id="loginPass" required minlength="6" placeholder="Mínimo 6 caracteres" autocomplete="current-password">
+        </div>
+        <p class="resp-login-error" id="loginError" role="alert" hidden></p>
+        <button type="submit" id="loginSubmit" class="resp-submit" style="width:100%">Entrar</button>
+        <p class="resp-login-note">Teste local da interface — nenhuma conta real é criada ainda.</p>
+      </form>
+    </div>
+  </div>
+
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+  <script src="/respostas.js"></script>
+</body>
+</html>
