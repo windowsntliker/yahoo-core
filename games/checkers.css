@@ -1,0 +1,75 @@
+.games-page {
+  --frame: #6b4423;
+  --frame-ink: #ecd7b8;
+}
+.checkers-board {
+  display: grid;
+  grid-template-columns: repeat(8, 1fr);
+  width: min(100%, 520px);
+  aspect-ratio: 1 / 1;
+  margin: 0 auto;
+  border: 2px solid #6b4a2b;
+}
+.ck-sq {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  aspect-ratio: 1 / 1;
+  cursor: default;
+}
+.ck-sq.light { background: #ecd7b8; }
+.ck-sq.dark { background: #a9713f; }
+.ck-sq.playable { cursor: pointer; }
+.ck-sq.selected { box-shadow: inset 0 0 0 3px #f5c518; }
+.ck-sq.target::after {
+  content: "";
+  position: absolute;
+  width: 26%;
+  height: 26%;
+  border-radius: 50%;
+  background: rgba(20, 83, 45, 0.75);
+}
+.ck-piece {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 78%;
+  height: 78%;
+  border-radius: 50%;
+  font-size: clamp(14px, 3.4vw, 26px);
+  line-height: 1;
+  user-select: none;
+  box-shadow: 0 2px 3px rgba(0, 0, 0, 0.45), inset 0 -3px 5px rgba(0, 0, 0, 0.3), inset 0 2px 3px rgba(255, 255, 255, 0.25);
+}
+.ck-piece.red {
+  background: radial-gradient(circle at 35% 30%, #e0655a, #b02a21 70%);
+  border: 2px solid #7e1a13;
+  color: #ffe9a8;
+}
+.ck-piece.black {
+  background: radial-gradient(circle at 35% 30%, #5a5a5a, #1c1c1c 70%);
+  border: 2px solid #000;
+  color: #ffd23d;
+}
+.ck-piece::before {
+  content: "";
+  width: 58%;
+  height: 58%;
+  border-radius: 50%;
+  border: 2px solid rgba(255, 255, 255, 0.35);
+  position: absolute;
+}
+.ck-piece.ghost {
+  position: fixed;
+  z-index: 50;
+  pointer-events: none;
+  margin: 0;
+  filter: drop-shadow(0 4px 5px rgba(0, 0, 0, 0.4));
+}
+.ck-piece.king::after {
+  content: "\2654";
+  position: relative;
+  text-shadow: 0 1px 1px rgba(0, 0, 0, 0.6);
+}

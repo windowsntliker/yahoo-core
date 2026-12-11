@@ -5,12 +5,14 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Yahoo! Core Chess — jogue xadrez contra o bot</title>
   <meta name="description" content="Yahoo! Core Chess: xadrez contra o bot, sem cadastro. Projeto de fã.">
-  <link rel="icon" href="../favicon.svg" type="image/svg+xml">
-  <link rel="stylesheet" href="../style.css">
-  <link rel="stylesheet" href="games.css">
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="/style.css">
+  
+  <link rel="stylesheet" href="/games/games.css">
 </head>
 <body class="games-page">
   <a class="skip" href="#main">Pular para o jogo</a>
+
 
   <!-- peças: cada uma usa as cores definidas por --pf (preenchimento), --ps (contorno) e --pd (detalhes) -->
   <svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">
@@ -55,15 +57,18 @@
   <div id="page">
     <header id="top">
       <div class="masthead">
-        <a href="../" id="logo" aria-label="Yahoo! Core, página inicial">
-          <img src="../logo.png" alt="Yahoo! Core" width="230" height="46">
+        <a href="/" id="logo" aria-label="Yahoo! Core, página inicial">
+          <img src="/logo.png" alt="Yahoo! Core" width="230" height="53">
         </a>
         <div class="search-area">
           <nav class="search-tabs" aria-label="Seções">
-            <a class="tab" href="../">Web</a>
-            <a class="tab on" href="./" aria-current="page">Games</a>
-            <span class="tab soon" title="Ainda não disponível">Imagens</span>
+            <a class="tab" href="/" data-search-tab="web">Web</a>
+            <a class="tab on" href="/games/" aria-current="page">Games</a>
+            <a class="tab" href="/?t=images" data-search-tab="images">Imagens</a>
             <span class="tab soon" title="Ainda não disponível">Vídeo</span>
+            <span class="tab soon" title="Ainda não disponível">Local</span>
+            <span class="tab soon" title="Ainda não disponível">Compras</span>
+            <span class="tab soon" title="Ainda não disponível">Mais</span>
           </nav>
           <form id="searchForm" action="/" method="get" role="search">
             <label class="sr-only" for="q">Pesquisar na web</label>
@@ -81,6 +86,7 @@
         </div>
       </div>
     </header>
+
 
     <main id="main" class="chess-main">
       <h1 class="game-title">

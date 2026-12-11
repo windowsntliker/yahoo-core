@@ -414,6 +414,12 @@ symbol .e { fill: var(--pd); stroke: none; }
 }
 .game-card-art span { background: rgba(255, 255, 255, .34); }
 .game-card-art span.d { background: rgba(48, 0, 110, .26); }
+.game-card.checkers-card .game-card-art {
+  background: linear-gradient(135deg, #a9713f 0%, #8a5a2b 55%, #6b4423 100%);
+  border-right-color: #6b4423;
+}
+.game-card.checkers-card .game-card-art span.d { background: rgba(59, 36, 16, .30); }
+.game-card.checkers-card:hover { border-color: #8a5a2b; }
 .game-art-piece {
   position: absolute;
   top: 50%;

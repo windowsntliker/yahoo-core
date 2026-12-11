@@ -1,0 +1,126 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Yahoo! Core Checkers — jogue damas contra o bot</title>
+  <meta name="description" content="Yahoo! Core Checkers: damas contra o bot, sem cadastro. Projeto de fã.">
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="/style.css">
+  <link rel="stylesheet" href="/games/games.css">
+  <link rel="stylesheet" href="/games/checkers.css">
+</head>
+<body class="games-page">
+  <a class="skip" href="#main">Pular para o jogo</a>
+
+  <div id="page">
+    <header id="top">
+      <div class="masthead">
+        <a href="/" id="logo" aria-label="Yahoo! Core, página inicial">
+          <img src="/logo.png" alt="Yahoo! Core" width="230" height="53">
+        </a>
+        <div class="search-area">
+          <nav class="search-tabs" aria-label="Seções">
+            <a class="tab" href="/" data-search-tab="web">Web</a>
+            <a class="tab on" href="/games/" aria-current="page">Games</a>
+            <a class="tab" href="/?t=images" data-search-tab="images">Imagens</a>
+            <span class="tab soon" title="Ainda não disponível">Vídeo</span>
+            <span class="tab soon" title="Ainda não disponível">Local</span>
+            <span class="tab soon" title="Ainda não disponível">Compras</span>
+            <span class="tab soon" title="Ainda não disponível">Mais</span>
+          </nav>
+          <form id="searchForm" action="/" method="get" role="search">
+            <label class="sr-only" for="q">Pesquisar na web</label>
+            <input type="search" name="q" id="q" autocomplete="off" placeholder="Pesquise na web">
+            <button type="submit">Buscar na web</button>
+          </form>
+        </div>
+      </div>
+      <div class="sub-bar">
+        <a href="/games/" class="sub-home">Yahoo! Core Games</a>
+        <div class="sub-links">
+          <span class="sub-note">Checkers</span>
+          <span class="sub-sep" aria-hidden="true">|</span>
+          <a href="/">Voltar à busca</a>
+        </div>
+      </div>
+    </header>
+
+    <main id="main" class="chess-main">
+      <h1 class="game-title">
+        <span class="gt-games">GAMES</span>
+        <span class="gt-chess">CHECKERS</span>
+      </h1>
+
+      <div class="applet" id="applet">
+        <div class="applet-body">
+          <div class="ctrl" role="group" aria-label="Controles da partida">
+            <button type="button" class="cbtn" id="btnNew">Nova partida</button>
+            <button type="button" class="cbtn" id="btnUndo">Desfazer lance</button>
+
+            <div class="clabel">Dificuldade</div>
+            <select id="selLevel" class="csel" aria-label="Dificuldade do bot">
+              <option value="facil">Fácil</option>
+              <option value="medio" selected>Médio</option>
+              <option value="dificil">Difícil</option>
+            </select>
+
+            <div class="cspacer"></div>
+            <button type="button" class="cbtn" id="btnHelp">Ajuda</button>
+            <a class="cbtn cbtn-link" href="/games/">Sair</a>
+          </div>
+
+          <div class="board-col">
+            <div class="board-frame">
+              <div class="board checkers-board" id="board" role="grid" aria-label="Tabuleiro de damas"></div>
+            </div>
+            <p class="board-status" id="status" aria-live="polite">Carregando...</p>
+          </div>
+
+          <div class="side">
+            <div class="player player-top">
+              <span class="avatar avatar-bot" aria-hidden="true"></span>
+              <span class="pname">Core Bot</span>
+              <span class="pcolor" id="botColor">Pretas</span>
+            </div>
+            <div class="moves-box">
+              <table class="moves" aria-label="Lances da partida">
+                <thead><tr><th class="mn"></th><th>Você</th><th>Bot</th></tr></thead>
+                <tbody id="moves"></tbody>
+              </table>
+            </div>
+            <div class="player player-bottom">
+              <span class="pcolor" id="youColor">Vermelhas</span>
+              <span class="pname">Você</span>
+              <span class="avatar avatar-you" aria-hidden="true"></span>
+            </div>
+          </div>
+        </div>
+
+        <div class="chat" id="log" aria-live="polite"></div>
+        <div class="applet-foot" id="appletFoot">Pronto</div>
+      </div>
+
+      <dialog id="help" class="help">
+        <h2>Como jogar</h2>
+        <ul>
+          <li>Mova na diagonal, só para as casas escuras. Dama (peça com coroa) anda para frente e para trás.</li>
+          <li>Comer é obrigatório: se dá pra pular uma peça do bot, você tem que pular.</li>
+          <li>Pode pular mais de uma peça no mesmo lance, se o caminho continuar aberto.</li>
+          <li>Chegando na última fileira, a peça vira dama e o lance termina.</li>
+          <li>Ganha quem deixar o adversário sem peças ou sem onde mexer.</li>
+        </ul>
+        <form method="dialog"><button class="cbtn">Fechar</button></form>
+      </dialog>
+    </main>
+  </div>
+
+  <footer id="foot">
+    <div class="foot-inner">
+      <p class="copy">© 2026 Yahoo! Core. Projeto independente, sem vínculo com o Yahoo.</p>
+    </div>
+  </footer>
+
+  <script src="/games/checkers.js"></script>
+</body>
+</html>

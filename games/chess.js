@@ -35,7 +35,7 @@
     targets: [],
     last: null,
     drag: null,
-    pending: null
+    pending: null,
   };
 
   /* ---------- opções salvas ---------- */
@@ -387,6 +387,10 @@
     return n;
   }
 
+  function pieceElAnimate() {
+    return typeof window.matchMedia !== 'function' || !window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  }
+
   function play(m) {
     var from = m & 63, to = (m >> 6) & 63;
     var piece = pos.b[from], color = pos.turn;
@@ -394,6 +398,10 @@
     var capture = !!pos.b[to] || isEp;
     var text = describe(m, piece, capture);
     var fenBefore = pos.fen();
+    var fromEl = boardEl.querySelector('.sq[data-sq="' + from + '"]');
+    var toEl = boardEl.querySelector('.sq[data-sq="' + to + '"]');
+    var fromRect = fromEl ? fromEl.getBoundingClientRect() : null;
+    var toRect = toEl ? toEl.getBoundingClientRect() : null;
 
     pos.make(m);
     S.keys.push(pos.key());
@@ -408,11 +416,23 @@
     render();
     renderMoves();
     soundMove(capture);
+    if (fromRect && toRect && pieceElAnimate()) {
+      var movedEl = boardEl.querySelector('.sq[data-sq="' + to + '"] .pc');
+      if (movedEl && movedEl.animate) {
+        var dx = (fromRect.left + fromRect.width / 2) - (toRect.left + toRect.width / 2);
+        var dy = (fromRect.top + fromRect.height / 2) - (toRect.top + toRect.height / 2);
+        movedEl.animate([
+          { transform: 'translate(' + dx + 'px,' + dy + 'px)' },
+          { transform: 'translate(0,0)' }
+        ], { duration: 190, easing: 'ease-out' });
+      }
+    }
 
     if (st.over) { finish(st); return; }
     if (st.check) log('*** Xeque!');
     refreshStatus();
     if (pos.turn !== S.player) botMove();
+
   }
 
   /* ---------- fim de partida ---------- */
@@ -532,6 +552,7 @@
     log('*** Nova partida. Você joga de ' + colorName(S.player).toLowerCase() + ' contra o Core Bot (' + LEVEL_NAMES[S.level] + ').');
     refreshStatus();
     if (pos.turn !== S.player) botMove();
+
   }
 
   function undo() {
@@ -597,7 +618,10 @@
     log('*** Dificuldade: ' + LEVEL_NAMES[S.level] + '. Vale a partir do próximo lance do bot.');
   });
   ['#optLast', '#optHints', '#optSound'].forEach(function (id) {
-    $(id).addEventListener('change', function () { saveSettings(); render(); });
+    $(id).addEventListener('change', function () {
+      saveSettings();
+      render();
+    });
   });
   $('#btnHelp').addEventListener('click', function () {
     var dialog = $('#help');

@@ -7,6 +7,7 @@
   <meta name="description" content="Yahoo! Core Games: jogos simples no navegador, sem cadastro. Por enquanto, só o Chess.">
   <link rel="icon" href="/favicon.svg" type="image/svg+xml">
   <link rel="stylesheet" href="/style.css">
+  
   <link rel="stylesheet" href="/games/games.css">
 </head>
 <body class="games-page">
@@ -16,14 +17,17 @@
     <header id="top">
       <div class="masthead">
         <a href="/" id="logo" aria-label="Yahoo! Core, página inicial">
-          <img src="/logo.png" alt="Yahoo! Core" width="230" height="46">
+          <img src="/logo.png" alt="Yahoo! Core" width="230" height="53">
         </a>
         <div class="search-area">
           <nav class="search-tabs" aria-label="Seções">
-            <a class="tab" href="/">Web</a>
+            <a class="tab" href="/" data-search-tab="web">Web</a>
             <a class="tab on" href="/games/" aria-current="page">Games</a>
-            <span class="tab soon" title="Ainda não disponível">Imagens</span>
+            <a class="tab" href="/?t=images" data-search-tab="images">Imagens</a>
             <span class="tab soon" title="Ainda não disponível">Vídeo</span>
+            <span class="tab soon" title="Ainda não disponível">Local</span>
+            <span class="tab soon" title="Ainda não disponível">Compras</span>
+            <span class="tab soon" title="Ainda não disponível">Mais</span>
           </nav>
           <form id="searchForm" action="/" method="get" role="search">
             <label class="sr-only" for="q">Pesquisar na web</label>
@@ -41,11 +45,12 @@
       </div>
     </header>
 
+
     <main id="main" class="lobby">
       <section class="panel" aria-labelledby="gamesTitle">
         <div class="module-head">
           <h2 id="gamesTitle">Yahoo! Core Games</h2>
-          <span class="module-meta">1 jogo</span>
+          <span class="module-meta">2 jogos</span>
         </div>
         <div class="lobby-grid">
           <a class="game-card" href="/games/chess.html">
@@ -66,6 +71,23 @@
               <span class="game-card-meta">1 jogador <i>·</i> Contra o bot</span>
             </span>
           </a>
+          <a class="game-card checkers-card" href="/games/checkers.html">
+            <span class="game-card-art" aria-hidden="true">
+              <svg class="game-art-piece" viewBox="0 0 100 100" focusable="false">
+                <circle cx="50" cy="38" r="22"/>
+                <path d="M28 74 h44 l6 12 h-56z"/>
+              </svg>
+              <span></span><span class="d"></span><span></span><span class="d"></span><span></span><span class="d"></span><span></span><span class="d"></span>
+              <span class="d"></span><span></span><span class="d"></span><span></span><span class="d"></span><span></span><span class="d"></span><span></span>
+              <span></span><span class="d"></span><span></span><span class="d"></span><span></span><span class="d"></span><span></span><span class="d"></span>
+              <span class="d"></span><span></span><span class="d"></span><span></span><span class="d"></span><span></span><span class="d"></span><span></span>
+            </span>
+            <span class="game-card-body">
+              <strong>Yahoo! Core Checkers</strong>
+              <span class="game-card-desc">Damas contra o bot, em três níveis de dificuldade.</span>
+              <span class="game-card-meta">1 jogador <i>·</i> Contra o bot</span>
+            </span>
+          </a>
         </div>
         <div class="module-foot">
           <span>Mais jogos? Um de cada vez.</span>
@@ -80,5 +102,7 @@
       <p class="copy">© 2026 Yahoo! Core. Projeto independente, sem vínculo com o Yahoo.</p>
     </div>
   </footer>
+
+  
 </body>
 </html>
