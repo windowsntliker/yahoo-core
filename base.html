@@ -1,0 +1,45 @@
+<!--
+  Yahoo! Core — base compartilhada de conta.
+  Este arquivo é um fragmento carregado por /base.js em todas as páginas.
+  Ele contém a barra de conta e o modal de entrar/criar conta.
+-->
+<template data-base-account-template>
+  <span class="base-account" data-base-account>
+    <button type="button" class="link-button" data-base-enter>Entrar</button>
+    <span class="sub-sep" data-base-sep aria-hidden="true">|</span>
+    <button type="button" class="link-button base-signup" data-base-create>Criar conta</button>
+    <a class="base-hello" data-base-hello href="/respostas.html" hidden></a>
+    <span class="sub-sep" data-base-sep2 aria-hidden="true" hidden>|</span>
+    <button type="button" class="link-button" data-base-logout hidden>Sair</button>
+  </span>
+</template>
+
+<div class="base-auth-wrap" data-base-modal hidden>
+  <div class="base-auth-box" role="dialog" aria-modal="true" aria-labelledby="baseAuthTitle">
+    <div class="base-auth-head">
+      <h2 id="baseAuthTitle">Entrar no Yahoo! Core</h2>
+      <button type="button" class="link-button base-auth-x" data-base-close aria-label="Fechar">✕</button>
+    </div>
+    <div class="base-auth-tabs" role="tablist" aria-label="Entrar ou criar conta">
+      <button type="button" class="base-auth-tab on" data-base-tab="enter" role="tab" aria-selected="true">Entrar</button>
+      <button type="button" class="base-auth-tab" data-base-tab="create" role="tab" aria-selected="false">Criar conta</button>
+    </div>
+    <form class="base-auth-form" data-base-form novalidate>
+      <div class="base-auth-field" data-base-name-wrap hidden>
+        <label for="baseAuthName">Nome</label>
+        <input type="text" id="baseAuthName" maxlength="30" placeholder="Como você aparece no site" autocomplete="nickname">
+      </div>
+      <div class="base-auth-field">
+        <label for="baseAuthEmail">E-mail</label>
+        <input type="email" id="baseAuthEmail" required placeholder="voce@exemplo.com" autocomplete="email">
+      </div>
+      <div class="base-auth-field">
+        <label for="baseAuthPass">Senha</label>
+        <input type="password" id="baseAuthPass" required minlength="6" placeholder="Mínimo 6 caracteres" autocomplete="current-password">
+      </div>
+      <p class="base-auth-error" data-base-error role="alert" hidden></p>
+      <button type="submit" class="base-auth-submit" data-base-submit>Entrar</button>
+      <p class="base-auth-note">A conta é opcional: a busca e os jogos continuam sem cadastro. A mesma conta vale para o Respostas.</p>
+    </form>
+  </div>
+</div>

@@ -4,9 +4,10 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Yahoo! Core Respostas — perguntas e respostas</title>
-  <meta name="description" content="Yahoo! Core Respostas: a comunidade de perguntas e respostas. Teste de interface local.">
+  <meta name="description" content="Yahoo! Core Respostas: a comunidade de perguntas e respostas. Pergunte, responda e vote.">
   <link rel="icon" href="/favicon.svg" type="image/svg+xml">
   <link rel="stylesheet" href="/style.css">
+  <link rel="stylesheet" href="/base.css">
   <link rel="stylesheet" href="/respostas.css">
 </head>
 <body>
@@ -39,8 +40,7 @@
       <div class="sub-bar">
         <a href="/respostas.html" class="sub-home">Yahoo! Core Respostas</a>
         <div class="sub-links">
-          <button type="button" id="loginBtn" class="link-button">Entrar</button>
-          <button type="button" id="logoutBtn" class="link-button" hidden>Sair</button>
+          <span data-base-account-slot></span>
           <span class="sub-sep" aria-hidden="true">|</span>
           <span class="sub-note">a comunidade responde</span>
         </div>
@@ -60,7 +60,7 @@
         <section class="panel" aria-labelledby="respMeTitle">
           <div class="module-head">
             <h2 id="respMeTitle">Seu perfil</h2>
-            <span class="module-meta">teste local</span>
+            <span class="module-meta">sua conta</span>
           </div>
           <div class="resp-me">
             <label class="resp-avatar resp-avatar-photo" id="respAvatarBox" for="avatarInput" title="Clique para trocar a foto de perfil">
@@ -175,40 +175,11 @@
 
   <footer id="foot">
     <div class="foot-inner">
-      <p class="copy">© 2026 Yahoo! Core. Projeto independente, sem vínculo com o Yahoo. Respostas é um teste de interface local.</p>
+      <p class="copy">© 2026 Yahoo! Core. Projeto independente, sem vínculo com o Yahoo. Respostas faz parte do Yahoo! Core.</p>
     </div>
   </footer>
 
-  <div class="resp-login-wrap" id="loginOverlay" hidden>
-    <div class="resp-login-box" role="dialog" aria-modal="true" aria-labelledby="loginTitle">
-      <div class="module-head">
-        <h2 id="loginTitle">Entrar no Yahoo! Core</h2>
-        <button type="button" id="loginClose" class="link-button resp-login-x" aria-label="Fechar">✕</button>
-      </div>
-      <div class="resp-login-tabs" role="tablist" aria-label="Entrar ou criar conta">
-        <button type="button" id="tabEnter" class="resp-login-tab on" role="tab" aria-selected="true">Entrar</button>
-        <button type="button" id="tabCreate" class="resp-login-tab" role="tab" aria-selected="false">Criar conta</button>
-      </div>
-      <form id="loginForm" class="resp-form resp-login-form">
-        <div class="resp-field" id="loginNameWrap" hidden>
-          <label for="loginName">Nome</label>
-          <input type="text" id="loginName" maxlength="30" placeholder="Como você aparece nas respostas">
-        </div>
-        <div class="resp-field">
-          <label for="loginEmail">E-mail</label>
-          <input type="email" id="loginEmail" required placeholder="voce@exemplo.com" autocomplete="email">
-        </div>
-        <div class="resp-field">
-          <label for="loginPass">Senha</label>
-          <input type="password" id="loginPass" required minlength="6" placeholder="Mínimo 6 caracteres" autocomplete="current-password">
-        </div>
-        <p class="resp-login-error" id="loginError" role="alert" hidden></p>
-        <button type="submit" id="loginSubmit" class="resp-submit" style="width:100%">Entrar</button>
-      </form>
-    </div>
-  </div>
-
-  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+  <script src="/base.js"></script>
   <script src="/respostas.js"></script>
 </body>
 </html>

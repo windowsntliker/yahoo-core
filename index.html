@@ -7,7 +7,7 @@
   <meta name="description" content="Busca na web sem cadastro e um diretório curto de sites úteis. Projeto de fã inspirado no Yahoo de 2009.">
   <link rel="icon" href="/favicon.svg" type="image/svg+xml">
   <link rel="stylesheet" href="/style.css">
-  
+  <link rel="stylesheet" href="/base.css">
 </head>
 <body class="">
   <a class="skip" href="#main">Pular para o conteúdo</a>
@@ -39,7 +39,7 @@
       <div class="sub-bar">
         <a href="/" id="homeLink" class="sub-home">Meu Yahoo! Core</a>
         <div class="sub-links">
-          <span class="sub-note">sem cadastro</span>
+          <span data-base-account-slot></span>
           <span class="sub-sep" aria-hidden="true">|</span>
           <a href="#fontes">Como funciona</a>
           <span class="sub-sep" aria-hidden="true">|</span>
@@ -352,5 +352,6 @@
   </footer>
 
   <script src="app.js"></script>
+  <script src="/base.js"></script>
 </body>
 </html>

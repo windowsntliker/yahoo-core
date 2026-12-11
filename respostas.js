@@ -1,14 +1,4 @@
-var SUPABASE_URL = "https://udnoooixyldrfibvtyao.supabase.co";
-var SUPABASE_KEY = "sb_publishable_nOIz5yfVOrmN6sCxYHrpow_Ejup_uJh";
-
 var sb = null;
-try {
-  if (window.supabase && window.supabase.createClient) {
-    sb = window.supabase.createClient(SUPABASE_URL, SUPABASE_KEY);
-  }
-} catch (e) {
-  sb = null;
-}
 
 var REMOTE = false;
 var myVotes = {};
@@ -114,7 +104,6 @@ var state = {
   myQuestions: 0,
   myAnswers: 0,
   points: 0,
-  loginMode: "enter",
   pendingAction: ""
 };
 
@@ -321,50 +310,20 @@ function setMyName(name) {
   document.getElementById("respAvatarInitial").textContent = initial(name);
 }
 
-var loginUser = loadUser();
+var loginUser = null;
 
-function loadUser() {
-  try {
-    return JSON.parse(localStorage.getItem("yc.respostas.user") || "null");
-  } catch (e) {
-    return null;
-  }
-}
-
-function saveUser(u) {
-  loginUser = u;
-  try {
-    if (u && !u.id) localStorage.setItem("yc.respostas.user", JSON.stringify(u));
-    else localStorage.removeItem("yc.respostas.user");
-  } catch (e) {}
-  updateLoginUI();
-}
-
-function userFromAuth(user) {
-  if (!user) return null;
-  var meta = user.user_metadata || {};
-  return {
-    id: user.id,
-    email: user.email,
-    name: meta.name || String(user.email || "").split("@")[0] || "Visitante"
-  };
+function auth() {
+  return window.YC && window.YC.auth ? window.YC.auth : null;
 }
 
 function updateLoginUI() {
-  var btn = document.getElementById("loginBtn");
-  var out = document.getElementById("logoutBtn");
-  if (!btn) return;
   if (loginUser) {
-    btn.textContent = "Olá, " + loginUser.name;
-    out.hidden = false;
     setMyName(loginUser.name);
     var an = document.getElementById("askName");
     var rn = document.getElementById("ansName");
     if (an && !an.value) an.value = loginUser.name;
     if (rn && !rn.value) rn.value = loginUser.name;
   } else {
-    btn.textContent = "Entrar";
-    out.hidden = true;
     document.getElementById("respMyName").textContent = "Visitante";
     document.getElementById("respAvatarInitial").textContent = "V";
   }
@@ -379,33 +338,12 @@ function updateLoginUI() {
   recomputeStats();
 }
 
-function setLoginMode(create) {
-  state.loginMode = create ? "create" : "enter";
-  document.getElementById("loginNameWrap").hidden = !create;
-  document.getElementById("tabEnter").classList.toggle("on", !create);
-  document.getElementById("tabCreate").classList.toggle("on", create);
-  document.getElementById("tabEnter").setAttribute("aria-selected", String(!create));
-  document.getElementById("tabCreate").setAttribute("aria-selected", String(create));
-  document.getElementById("loginSubmit").textContent = create ? "Criar conta" : "Entrar";
-  document.getElementById("loginTitle").textContent = create ? "Criar sua conta" : "Entrar no Yahoo! Core";
-  loginError("");
-}
-
 function loginError(msg) {
-  var el = document.getElementById("loginError");
-  el.textContent = msg;
-  el.hidden = !msg;
+  if (auth()) auth().message(msg);
 }
 
 function openLogin() {
-  document.getElementById("loginOverlay").hidden = false;
-  setTimeout(function () {
-    document.getElementById("loginEmail").focus();
-  }, 50);
-}
-
-function closeLogin() {
-  document.getElementById("loginOverlay").hidden = true;
+  if (auth()) auth().open("enter");
 }
 
 function requireLogin(action) {
@@ -436,18 +374,6 @@ function fileToSquareDataURL(file) {
     };
     img.src = url;
   });
-}
-
-async function refreshProfile() {
-  if (!sb || !loginUser || !loginUser.id) return;
-  try {
-    var res = await sb.from("profiles").select("display_name,avatar_url").eq("id", loginUser.id).maybeSingle();
-    if (res.data) {
-      if (res.data.display_name) loginUser.name = res.data.display_name;
-      if (res.data.avatar_url) loginUser.avatar_url = res.data.avatar_url;
-      updateLoginUI();
-    }
-  } catch (e) {}
 }
 
 var avatarById = {};
@@ -712,6 +638,9 @@ async function init() {
       try {
         await sb.from("profiles").update({ avatar_url: dataUrl }).eq("id", loginUser.id);
       } catch (err) {}
+    }
+    if (auth()) {
+      auth().updateUser({ avatar_url: dataUrl });
     } else {
       try {
         localStorage.setItem("yc.respostas.user", JSON.stringify(loginUser));
@@ -730,115 +659,27 @@ async function init() {
     e.preventDefault();
   });
 
-  document.getElementById("loginBtn").addEventListener("click", function () {
-    if (!loginUser) openLogin();
-  });
-
-  document.getElementById("logoutBtn").addEventListener("click", async function () {
-    if (sb) {
-      try {
-        await sb.auth.signOut();
-      } catch (e) {}
-    }
-    saveUser(null);
-    await refreshAll();
-  });
-
-  document.getElementById("loginClose").addEventListener("click", closeLogin);
-
-  document.getElementById("loginOverlay").addEventListener("click", function (e) {
-    if (e.target === e.currentTarget) closeLogin();
-  });
-
-  document.getElementById("tabEnter").addEventListener("click", function () {
-    setLoginMode(false);
-  });
-
-  document.getElementById("tabCreate").addEventListener("click", function () {
-    setLoginMode(true);
-  });
-
-  document.getElementById("loginForm").addEventListener("submit", async function (e) {
-    e.preventDefault();
-    var email = document.getElementById("loginEmail").value.trim();
-    var pass = document.getElementById("loginPass").value;
-    if (email.indexOf("@") < 0) {
-      loginError("Digite um e-mail válido.");
-      return;
-    }
-    if (pass.length < 6) {
-      loginError("A senha precisa de pelo menos 6 caracteres.");
-      return;
-    }
-
-    if (sb) {
-      try {
-        if (state.loginMode === "create") {
-          var name = document.getElementById("loginName").value.trim() || email.split("@")[0];
-          var su = await sb.auth.signUp({
-            email: email,
-            password: pass,
-            options: { data: { name: name } }
-          });
-          if (su.error) {
-            loginError(/already/i.test(su.error.message) ? "Esse e-mail já tem conta. Tente entrar." : su.error.message);
-            return;
-          }
-          if (!su.data.session) {
-            loginError("Conta criada! Confirme seu e-mail e depois entre.");
-            return;
-          }
-          saveUser(userFromAuth(su.data.user));
-        } else {
-          var si = await sb.auth.signInWithPassword({ email: email, password: pass });
-          if (si.error) {
-            loginError(/invalid/i.test(si.error.message) ? "E-mail ou senha incorretos." : si.error.message);
-            return;
-          }
-          saveUser(userFromAuth(si.data.user));
-        }
-      } catch (err) {
-        loginError("Não deu pra entrar agora. Tente de novo.");
-        return;
-      }
-    } else {
-      var lname =
-        state.loginMode === "create"
-          ? document.getElementById("loginName").value.trim() || email.split("@")[0]
-          : email.split("@")[0];
-      saveUser({ name: lname, email: email });
-    }
-
-    e.target.reset();
-    closeLogin();
-    await refreshAll();
-    resumePending();
-  });
-
-  setLoginMode(false);
-
-  if (sb) {
+  var sharedAuth = auth();
+  if (sharedAuth) {
     try {
-      var sess = await sb.auth.getSession();
-      if (sess.data && sess.data.session && sess.data.session.user) {
-        loginUser = userFromAuth(sess.data.session.user);
-        refreshProfile();
-      }
+      await sharedAuth.ready;
     } catch (e) {}
-    sb.auth.onAuthStateChange(async function (_event, session) {
-      var nu = session && session.user ? userFromAuth(session.user) : null;
-      var changed = (!!nu !== !!loginUser) || (nu && loginUser && nu.id !== loginUser.id);
-      loginUser = nu;
+    sb = sharedAuth.sb;
+    loginUser = sharedAuth.getUser();
+    updateLoginUI();
+    sharedAuth.onChange(function (user) {
+      var changed = (!!user !== !!loginUser) || (user && loginUser && user.id !== loginUser.id);
+      loginUser = user;
       updateLoginUI();
-      if (nu) refreshProfile();
-      if (changed) await refreshAll();
+      if (changed) {
+        refreshAll();
+        if (user) resumePending();
+      }
     });
   }
 
   updateLoginUI();
   await refreshAll();
-
-  if (new URLSearchParams(location.search).has("login")) openLogin();
 }
 
 init();

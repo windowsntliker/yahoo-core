@@ -7,7 +7,7 @@
   <meta name="description" content="Yahoo! Core Chess: xadrez contra o bot, sem cadastro. Projeto de fã.">
   <link rel="icon" href="/favicon.svg" type="image/svg+xml">
   <link rel="stylesheet" href="/style.css">
-  
+  <link rel="stylesheet" href="/base.css">
   <link rel="stylesheet" href="/games/games.css">
 </head>
 <body class="games-page">
@@ -81,7 +81,7 @@
       <div class="sub-bar">
         <a href="./" class="sub-home">Yahoo! Core Games</a>
         <div class="sub-links">
-          <span class="sub-note">Chess</span>
+          <span data-base-account-slot></span>
           <span class="sub-sep" aria-hidden="true">|</span>
           <a href="../">Voltar à busca</a>
         </div>
@@ -189,5 +189,6 @@
 
   <script src="chess-engine.js"></script>
   <script src="chess.js"></script>
+  <script src="/base.js"></script>
 </body>
 </html>

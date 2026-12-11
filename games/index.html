@@ -4,10 +4,10 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Yahoo! Core Games</title>
-  <meta name="description" content="Yahoo! Core Games: jogos simples no navegador, sem cadastro. Por enquanto, só o Chess.">
+  <meta name="description" content="Yahoo! Core Games: jogos simples no navegador, sem cadastro. Chess e Checkers.">
   <link rel="icon" href="/favicon.svg" type="image/svg+xml">
   <link rel="stylesheet" href="/style.css">
-  
+  <link rel="stylesheet" href="/base.css">
   <link rel="stylesheet" href="/games/games.css">
 </head>
 <body class="games-page">
@@ -39,7 +39,7 @@
       </div>
       <div class="sub-bar">
         <div class="sub-links">
-          <span class="sub-note">sem cadastro</span>
+          <span data-base-account-slot></span>
           <span class="sub-sep" aria-hidden="true">|</span>
           <a href="/">Voltar à busca</a>
         </div>
@@ -105,5 +105,6 @@
   </footer>
 
   
+  <script src="/base.js"></script>
 </body>
 </html>
