@@ -183,12 +183,20 @@ function renderQuestions() {
   list.innerHTML = items.map(function (q) {
     var best = bestAnswer(q);
     var preview = best ? best.text : q.details;
+    var photo =
+      q.avatarUrl ||
+      (loginUser && loginUser.id && q.authorId === loginUser.id ? loginUser.avatar_url : null);
     return '<li class="resp-q">' +
+      '<div class="resp-q-head">' +
+      '<span class="resp-q-avatar" aria-hidden="true">' +
+      (photo ? '<img src="' + esc(photo) + '" alt="">' : esc(initial(q.askedBy))) +
+      "</span>" +
+      '<span class="resp-q-author">' + esc(q.askedBy) + "</span>" +
+      "</div>" +
       '<button type="button" class="resp-q-title" data-open="' + esc(q.id) + '">' + esc(q.title) + "</button>" +
       (preview ? '<p class="resp-q-preview">' + esc(preview) + "</p>" : "") +
       '<div class="resp-meta">' +
       '<span class="resp-cat-tag">' + esc(q.category) + "</span>" +
-      "<span>por <b>" + esc(q.askedBy) + "</b></span>" +
       "<span>" + esc(q.time) + "</span>" +
       "<span>" + q.answers.length + (q.answers.length === 1 ? " resposta" : " respostas") + "</span>" +
       (best ? '<span class="resp-best-tag">com melhor resposta</span>' : "") +
@@ -436,6 +444,8 @@ async function refreshProfile() {
   } catch (e) {}
 }
 
+var avatarById = {};
+
 function mapAnswerRow(r) {
   var votes = 0;
   (r.votes || []).forEach(function (v) {
@@ -446,6 +456,7 @@ function mapAnswerRow(r) {
     id: r.id,
     author: r.author_name || "Anônimo",
     authorId: r.author_id,
+    avatarUrl: avatarById[r.author_id] || null,
     text: r.body || "",
     votes: votes,
     time: timeAgo(r.created_at),
@@ -461,6 +472,7 @@ function mapQuestionRow(r) {
     category: r.category || "Outros",
     askedBy: r.author_name || "Anônimo",
     authorId: r.author_id,
+    avatarUrl: avatarById[r.author_id] || null,
     time: timeAgo(r.created_at),
     answers: (r.answers || []).map(mapAnswerRow)
   };
@@ -476,6 +488,15 @@ async function loadRemote() {
       .order("created_at", { foreignTable: "answers", ascending: true });
     if (res.error) return false;
     myVotes = {};
+    avatarById = {};
+    try {
+      var profs = await sb.from("profiles").select("id,avatar_url");
+      if (!profs.error && profs.data) {
+        profs.data.forEach(function (p) {
+          if (p.avatar_url) avatarById[p.id] = p.avatar_url;
+        });
+      }
+    } catch (e) {}
     QUESTIONS = (res.data || []).map(mapQuestionRow);
     REMOTE = true;
     return true;
