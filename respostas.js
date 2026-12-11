@@ -189,7 +189,9 @@ function renderQuestions() {
     return '<li class="resp-q">' +
       '<div class="resp-q-head">' +
       '<span class="resp-q-avatar" aria-hidden="true">' +
-      (photo ? '<img src="' + esc(photo) + '" alt="">' : esc(initial(q.askedBy))) +
+      (photo
+        ? '<img src="' + esc(photo) + '" alt="" width="34" height="34" style="width:34px;height:34px;object-fit:cover;display:block">'
+        : esc(initial(q.askedBy))) +
       "</span>" +
       '<span class="resp-q-author">' + esc(q.askedBy) + "</span>" +
       "</div>" +
@@ -258,7 +260,11 @@ function renderAnswers(q) {
     var ownPhoto = loginUser && loginUser.id && a.authorId === loginUser.id && loginUser.avatar_url;
     return '<li class="resp-a' + (a.best ? " best" : "") + '">' +
       '<span class="resp-a-avatar" aria-hidden="true">' +
-      (ownPhoto ? '<img src="' + esc(loginUser.avatar_url) + '" alt="">' : esc(initial(a.author))) +
+      (ownPhoto
+        ? '<img src="' +
+          esc(loginUser.avatar_url) +
+          '" alt="" width="34" height="34" style="width:34px;height:34px;object-fit:cover;display:block">'
+        : esc(initial(a.author))) +
       "</span>" +
       '<div class="resp-a-body">' +
       '<div class="resp-a-head"><b>' + esc(a.author) + "</b><span>" + esc(a.time) + "</span>" +
