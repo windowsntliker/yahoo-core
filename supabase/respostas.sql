@@ -3,8 +3,11 @@ create extension if not exists pgcrypto;
 create table if not exists public.profiles (
   id           uuid primary key,
   display_name text not null default '' check (char_length(display_name) <= 30),
+  avatar_url   text,
   created_at   timestamptz not null default now()
 );
+
+alter table public.profiles add column if not exists avatar_url text;
 
 create table if not exists public.questions (
   id          uuid primary key default gen_random_uuid(),

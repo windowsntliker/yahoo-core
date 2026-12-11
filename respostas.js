@@ -247,8 +247,11 @@ function renderAnswers(q) {
   }
   var mine = loginUser && q.authorId && loginUser.id === q.authorId;
   list.innerHTML = q.answers.map(function (a, i) {
+    var ownPhoto = loginUser && loginUser.id && a.authorId === loginUser.id && loginUser.avatar_url;
     return '<li class="resp-a' + (a.best ? " best" : "") + '">' +
-      '<span class="resp-a-avatar" aria-hidden="true">' + esc(initial(a.author)) + "</span>" +
+      '<span class="resp-a-avatar" aria-hidden="true">' +
+      (ownPhoto ? '<img src="' + esc(loginUser.avatar_url) + '" alt="">' : esc(initial(a.author))) +
+      "</span>" +
       '<div class="resp-a-body">' +
       '<div class="resp-a-head"><b>' + esc(a.author) + "</b><span>" + esc(a.time) + "</span>" +
       (a.best ? '<span class="resp-best-tag">Melhor resposta</span>' : "") +
@@ -301,7 +304,7 @@ function findOpen() {
 function setMyName(name) {
   if (!name || name === "Anônimo") return;
   document.getElementById("respMyName").textContent = name;
-  document.getElementById("respAvatar").textContent = initial(name);
+  document.getElementById("respAvatarInitial").textContent = initial(name);
 }
 
 var loginUser = loadUser();
@@ -349,7 +352,15 @@ function updateLoginUI() {
     btn.textContent = "Entrar";
     out.hidden = true;
     document.getElementById("respMyName").textContent = "Visitante";
-    document.getElementById("respAvatar").textContent = "V";
+    document.getElementById("respAvatarInitial").textContent = "V";
+  }
+  var avImg = document.getElementById("respAvatarImg");
+  var avIni = document.getElementById("respAvatarInitial");
+  if (avImg && avIni) {
+    var av = loginUser && loginUser.avatar_url;
+    avImg.src = av || "";
+    avImg.hidden = !av;
+    avIni.hidden = !!av;
   }
   recomputeStats();
 }
@@ -388,6 +399,41 @@ function requireLogin(action) {
   state.pendingAction = action || "";
   openLogin();
   return false;
+}
+
+function fileToSquareDataURL(file) {
+  return new Promise(function (resolve) {
+    var url = URL.createObjectURL(file);
+    var img = new Image();
+    img.onload = function () {
+      var size = 256;
+      var canvas = document.createElement("canvas");
+      canvas.width = size;
+      canvas.height = size;
+      var cx = canvas.getContext("2d");
+      var side = Math.min(img.width, img.height);
+      cx.drawImage(img, (img.width - side) / 2, (img.height - side) / 2, side, side, 0, 0, size, size);
+      URL.revokeObjectURL(url);
+      resolve(canvas.toDataURL("image/jpeg", 0.85));
+    };
+    img.onerror = function () {
+      URL.revokeObjectURL(url);
+      resolve(null);
+    };
+    img.src = url;
+  });
+}
+
+async function refreshProfile() {
+  if (!sb || !loginUser || !loginUser.id) return;
+  try {
+    var res = await sb.from("profiles").select("display_name,avatar_url").eq("id", loginUser.id).maybeSingle();
+    if (res.data) {
+      if (res.data.display_name) loginUser.name = res.data.display_name;
+      if (res.data.avatar_url) loginUser.avatar_url = res.data.avatar_url;
+      updateLoginUI();
+    }
+  } catch (e) {}
 }
 
 function mapAnswerRow(r) {
@@ -621,6 +667,34 @@ async function init() {
     if (span) span.textContent = a.votes;
   });
 
+  document.getElementById("respAvatarBox").addEventListener("click", function (e) {
+    if (!loginUser) {
+      e.preventDefault();
+      requireLogin("");
+    }
+  });
+
+  document.getElementById("avatarInput").addEventListener("change", async function (e) {
+    var file = e.target.files && e.target.files[0];
+    if (!file || !loginUser) return;
+    var dataUrl = await fileToSquareDataURL(file);
+    e.target.value = "";
+    if (!dataUrl) return;
+    loginUser = Object.assign({}, loginUser, { avatar_url: dataUrl });
+    if (sb && loginUser.id) {
+      try {
+        await sb.from("profiles").update({ avatar_url: dataUrl }).eq("id", loginUser.id);
+      } catch (err) {}
+    } else {
+      try {
+        localStorage.setItem("yc.respostas.user", JSON.stringify(loginUser));
+      } catch (err) {}
+    }
+    updateLoginUI();
+    var qNow = findOpen();
+    if (qNow) renderAnswers(qNow);
+  });
+
   document.getElementById("loginBtn").addEventListener("click", function () {
     if (!loginUser) openLogin();
   });
@@ -713,6 +787,7 @@ async function init() {
       var sess = await sb.auth.getSession();
       if (sess.data && sess.data.session && sess.data.session.user) {
         loginUser = userFromAuth(sess.data.session.user);
+        refreshProfile();
       }
     } catch (e) {}
     sb.auth.onAuthStateChange(async function (_event, session) {
@@ -720,6 +795,7 @@ async function init() {
       var changed = (!!nu !== !!loginUser) || (nu && loginUser && nu.id !== loginUser.id);
       loginUser = nu;
       updateLoginUI();
+      if (nu) refreshProfile();
       if (changed) await refreshAll();
     });
   }

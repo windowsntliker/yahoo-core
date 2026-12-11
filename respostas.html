@@ -63,12 +63,17 @@
             <span class="module-meta">teste local</span>
           </div>
           <div class="resp-me">
-            <span class="resp-avatar" id="respAvatar" aria-hidden="true">V</span>
+            <label class="resp-avatar resp-avatar-photo" id="respAvatarBox" for="avatarInput" title="Clique para trocar a foto de perfil">
+              <img id="respAvatarImg" alt="" hidden>
+              <span id="respAvatarInitial" aria-hidden="true">V</span>
+            </label>
+            <input type="file" id="avatarInput" accept="image/*" hidden>
             <div>
               <strong id="respMyName">Visitante</strong>
               <span class="resp-me-sub">nível iniciante</span>
             </div>
           </div>
+          <p class="resp-avatar-hint">Clique no quadrado pra botar sua foto</p>
           <ul class="resp-stats">
             <li><span>Perguntas</span><b id="statQuestions">0</b></li>
             <li><span>Respostas</span><b id="statAnswers">0</b></li>
