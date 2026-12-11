@@ -695,6 +695,14 @@ async function init() {
     if (qNow) renderAnswers(qNow);
   });
 
+  document.addEventListener("keydown", function (e) {
+    if (e.key !== "Backspace") return;
+    var t = e.target;
+    var tag = (t && t.tagName) || "";
+    if (tag === "INPUT" || tag === "TEXTAREA" || tag === "SELECT" || (t && t.isContentEditable)) return;
+    e.preventDefault();
+  });
+
   document.getElementById("loginBtn").addEventListener("click", function () {
     if (!loginUser) openLogin();
   });
